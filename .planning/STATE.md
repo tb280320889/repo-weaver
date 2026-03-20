@@ -3,19 +3,19 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-20T11:41:23.032Z"
+last_updated: "2026-03-20T12:12:00Z"
 progress:
   total_phases: 6
-  completed_phases: 3
-  total_plans: 13
-  completed_plans: 10
+  completed_phases: 4
+  total_plans: 16
+  completed_plans: 11
 ---
 
 # STATE: repo-weaver
 
 **Last Updated:** 2026-03-20
-**Project Phase:** 4 / 6
-**Overall Status:** Phase 4 Complete
+**Project Phase:** 5 / 6
+**Overall Status:** Phase 5 In Progress
 
 ## Project Reference
 
@@ -23,12 +23,12 @@ progress:
 让 agent 以零歧义方式理解、编译和实现仓库结构。
 
 **Current Focus**  
-Phase 4 全部完成：04-01 validator 核心、04-02 preflight/gate、04-03 增量规则+CI。准备进入 Phase 5。
+Phase 5 执行中：05-01 public/ 目录创建 + visibility 注入 + agents.yaml 边界审计完成。准备 05-02（TDD 实现 public-safety/ownership/boundary 验证器）。
 
 ## Current Position
 
-Phase: 04 (spec-compilation-trial-+-validator-baseline) — COMPLETE
-Plan: 3 of 3
+Phase: 05 (public/private-+-boundary-hardening) — EXECUTING
+Plan: 2 of 3
 
 ## Performance Metrics
 
@@ -65,6 +65,8 @@ Plan: 3 of 3
 21. compile 命令仅允许 `--confirm=true` 显式绕过缺失文档检查，禁止默认 auto-confirm。
 22. 增量再生成采用显式规则表（REGEN_RULES），禁用启发式猜测，保证可预测、可审计、可测试。
 23. CLI `--changed` 支持空格和逗号两种分隔符，降低使用摩擦，保证 CI 与本地调用方式一致。
+24. spec-templates 标记为 visibility: public（模板可安全公开复用），registry/profiles/product 标记为 private。
+25. public/ 投影文档禁止引用 registry/prompts/specs 内部路径，落实原则 4 "Public-Safe by Design"。
 
 ### Active TODOs (Roadmap-level)
 
@@ -81,6 +83,14 @@ Plan: 3 of 3
 ## Session Continuity
 
 ### What Was Completed This Session
+
+- 完成 05-01：创建 `_myagents/public/` 目录（README.md + roadmap-public.md），落实原则 4 "Public-Safe by Design"
+- 完成 05-01：为全部 13 个 _myagents/ 文档注入 visibility 字段（5 private + 8 public）
+- 完成 05-01：agents.yaml 五角色边界审计通过（BOUND-01，7 项检查全部 PASS）
+- 生成 `05-01-SUMMARY.md`，记录 2 个任务级提交与审计结果
+- REQUIREMENTS 勾选：SPLIT-01、SPLIT-02、BOUND-01
+
+### What Was Completed This Session (Phase 2-4 Context)
 
 - 完成 02-01：创建 `_myagents/layer-map.yaml` 并补齐现有 L0/L1 文档 layer 元数据
 - 生成 `02-01-SUMMARY.md`，记录任务提交、偏差修复与自检结果
@@ -122,8 +132,8 @@ Plan: 3 of 3
 
 ### Next Command
 
-`/gsd-verify-work 4`
+`/gsd-execute-phase 5` (继续 05-02 TDD 验证器)
 
 ### Resume Notes
 
-Phase 4 全部完成（04-01 validator 核心、04-02 preflight/gate、04-03 增量规则+CI）。准备进入 Phase 5（边界审计与增量升级策略）。
+Phase 4 全部完成（04-01/04-02/04-03）。Phase 5 进行中：05-01 完成（public/ + visibility + BOUND-01）。准备 05-02（TDD public-safety/ownership/boundary 验证器）。

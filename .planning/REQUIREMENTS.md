@@ -62,8 +62,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Public/Private Split
 
-- [ ] **SPLIT-01**: _myagents/public/ 目录存在
-- [ ] **SPLIT-02**: 每个文档 frontmatter 包含 visibility 字段（public/private）
+- [x] **SPLIT-01**: _myagents/public/ 目录存在
+- [x] **SPLIT-02**: 每个文档 frontmatter 包含 visibility 字段（public/private）
 - [ ] **SPLIT-03**: Public-safety validator 可扫描 public/ 中的引用关系
 
 ### Agent Error Handling (from TODOS)
@@ -74,7 +74,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Read/Write Boundary (from TODOS)
 
-- [ ] **BOUND-01**: agents.yaml 定义每个 agent 角色的 reads/writes/forbidden 区域
+- [x] **BOUND-01**: agents.yaml 定义每个 agent 角色的 reads/writes/forbidden 区域
 - [ ] **BOUND-02**: 运行时校验脚本可检查 agent 操作是否符合边界定义
 - [ ] **BOUND-03**: spec-compiler 不得修改 systems/*，implementer 不得修改 _myagents/specs/*
 
@@ -165,13 +165,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TS-02 | Phase 3 | Complete |
 | TS-03 | Phase 3 | Complete |
 | TS-04 | Phase 3 | Complete |
-| SPLIT-01 | Phase 5 | Pending |
-| SPLIT-02 | Phase 5 | Pending |
+| SPLIT-01 | Phase 5 | Complete |
+| SPLIT-02 | Phase 5 | Complete |
 | SPLIT-03 | Phase 5 | Pending |
 | ERR-01 | Phase 4 | Complete |
 | ERR-02 | Phase 4 | Complete |
 | ERR-03 | Phase 4 | Complete |
-| BOUND-01 | Phase 5 | Pending |
+| BOUND-01 | Phase 5 | Complete |
 | BOUND-02 | Phase 5 | Pending |
 | BOUND-03 | Phase 5 | Pending |
 | UPD-01 | Phase 4 | Complete |

@@ -95,7 +95,7 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 05-01-PLAN.md — public/ 目录创建 + visibility 注入 + agents.yaml 边界审计（SPLIT-01, SPLIT-02, BOUND-01）
+- [x] 05-01-PLAN.md — public/ 目录创建 + visibility 注入 + agents.yaml 边界审计（SPLIT-01, SPLIT-02, BOUND-01）
 - [ ] 05-02-PLAN.md — TDD 实现 public-safety/ownership/boundary 三个验证器（SPLIT-03, VAL-04, VAL-05, BOUND-02, BOUND-03）
 - [ ] 05-03-PLAN.md — CLI 集成 + validate-all 7 步管道 + CI 更新（SPLIT-03, VAL-04, VAL-05, BOUND-02, BOUND-03）
 
@@ -113,10 +113,10 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Control Plane + Skeleton Init | 3/3 | Complete | 2026-03-20 |
-| 2. L0-L4 + Spec Contract | 3/4 | In Progress | - |
+| 2. L0-L4 + Spec Contract | 4/4 | Complete   | 2026-03-20 |
 | 3. Adapter + Execution Prototype | 3/3 | Complete   | 2026-03-20 |
 | 4. Spec Compilation Trial + Validator Baseline | 3/3 | Complete   | 2026-03-20 |
-| 5. Public/Private + Boundary Hardening | 0/3 | Not started | - |
+| 5. Public/Private + Boundary Hardening | 1/3 | In Progress | - |
 | 6. Upgrade/Incremental Policy | 0/2 | Not started | - |
 
 ## Requirement Coverage
