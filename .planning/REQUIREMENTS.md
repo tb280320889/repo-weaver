@@ -130,22 +130,61 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CTRL-01 to CTRL-05 | Phase 1 | Pending |
-| LAYER-01 to LAYER-05 | Phase 1 | Pending |
-| SPEC-01 to SPEC-10 | Phase 2 | Pending |
-| VAL-01 to VAL-07 | Phase 2 | Pending |
-| RUST-01 to RUST-04 | Phase 3 | Pending |
-| TS-01 to TS-04 | Phase 3 | Pending |
-| SPLIT-01 to SPLIT-03 | Phase 3 | Pending |
-| ERR-01 to ERR-03 | Phase 2 | Pending |
-| BOUND-01 to BOUND-03 | Phase 2 | Pending |
-| UPD-01 to UPD-04 | Phase 2 | Pending |
+| CTRL-01 | Phase 1 | Pending |
+| CTRL-02 | Phase 1 | Pending |
+| CTRL-03 | Phase 1 | Pending |
+| CTRL-04 | Phase 1 | Pending |
+| CTRL-05 | Phase 1 | Pending |
+| LAYER-01 | Phase 2 | Pending |
+| LAYER-02 | Phase 2 | Pending |
+| LAYER-03 | Phase 2 | Pending |
+| LAYER-04 | Phase 2 | Pending |
+| LAYER-05 | Phase 2 | Pending |
+| SPEC-01 | Phase 2 | Pending |
+| SPEC-02 | Phase 2 | Pending |
+| SPEC-03 | Phase 2 | Pending |
+| SPEC-04 | Phase 2 | Pending |
+| SPEC-05 | Phase 2 | Pending |
+| SPEC-06 | Phase 2 | Pending |
+| SPEC-07 | Phase 2 | Pending |
+| SPEC-08 | Phase 4 | Pending |
+| SPEC-09 | Phase 4 | Pending |
+| SPEC-10 | Phase 4 | Pending |
+| VAL-01 | Phase 4 | Pending |
+| VAL-02 | Phase 4 | Pending |
+| VAL-03 | Phase 4 | Pending |
+| VAL-04 | Phase 5 | Pending |
+| VAL-05 | Phase 5 | Pending |
+| VAL-06 | Phase 4 | Pending |
+| VAL-07 | Phase 4 | Pending |
+| RUST-01 | Phase 3 | Pending |
+| RUST-02 | Phase 3 | Pending |
+| RUST-03 | Phase 3 | Pending |
+| RUST-04 | Phase 3 | Pending |
+| TS-01 | Phase 3 | Pending |
+| TS-02 | Phase 3 | Pending |
+| TS-03 | Phase 3 | Pending |
+| TS-04 | Phase 3 | Pending |
+| SPLIT-01 | Phase 5 | Pending |
+| SPLIT-02 | Phase 5 | Pending |
+| SPLIT-03 | Phase 5 | Pending |
+| ERR-01 | Phase 4 | Pending |
+| ERR-02 | Phase 4 | Pending |
+| ERR-03 | Phase 4 | Pending |
+| BOUND-01 | Phase 5 | Pending |
+| BOUND-02 | Phase 5 | Pending |
+| BOUND-03 | Phase 5 | Pending |
+| UPD-01 | Phase 4 | Pending |
+| UPD-02 | Phase 4 | Pending |
+| UPD-03 | Phase 4 | Pending |
+| UPD-04 | Phase 6 | Pending |
 
 **Coverage:**
 - v1 requirements: 36 total
-- Mapped to phases: 36
+- v1 requirements: 48 total
+- Mapped to phases: 48
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-03-20*
-*Last updated: 2026-03-20 after initial definition*
+*Last updated: 2026-03-20 after roadmap mapping*
