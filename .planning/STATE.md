@@ -28,7 +28,7 @@ Phase 2 执行中：已完成分层骨架（02-01）并固化 layer-map 与 L0/L
 ## Current Position
 
 Phase: 02 (l0-l4-spec-contract) — EXECUTING
-Plan: 2 of 4
+Plan: 3 of 4
 
 ## Performance Metrics
 
@@ -49,6 +49,8 @@ Plan: 2 of 4
 5. Public/Private 从 Day-1 即分离，避免后续开源断层。
 6. layer-map 仅保留文档类型摘要，不维护完整文件路径列表，优先控制 L0 token 成本。
 7. `_myagents/` 文档层级标注采用统一契约：YAML 顶层 `layer`，Markdown frontmatter `layer`。
+8. INDEX 模板将 SPEC-02 必填字段与 `canonical_docs` 子键统一固化，作为后续 spec 子文档模板的入口契约。
+9. read_first 依赖缺失时优先按 Rule 3 补齐阻塞项，再继续当前任务实现。
 
 ### Active TODOs (Roadmap-level)
 
@@ -69,6 +71,8 @@ Plan: 2 of 4
 - 完成 02-01：创建 `_myagents/layer-map.yaml` 并补齐现有 L0/L1 文档 layer 元数据
 - 生成 `02-01-SUMMARY.md`，记录任务提交、偏差修复与自检结果
 - REQUIREMENTS 勾选：LAYER-01、LAYER-02、LAYER-05
+- 完成 02-02：创建 `_myagents/spec-templates/INDEX.yaml`，满足 SPEC-01/SPEC-02 入口契约
+- 生成 `02-02-SUMMARY.md`，记录 Rule 3 阻塞修复（补建 layer-map 依赖）与自检结果
 
 ### What Was Completed This Session (Phase 1 Context)
 
@@ -85,8 +89,8 @@ Plan: 2 of 4
 
 ### Next Command
 
-`/gsd-execute-phase 2`
+`/gsd-execute-phase 2`（继续 02-03）
 
 ### Resume Notes
 
-Phase 1 工件全部就绪。Phase 2 计划已生成（4 PLAN.md, 2 waves, 12 需求全覆盖）。下一步执行 Phase 2。
+Phase 2 已完成 02-01 与 02-02（2/4）。下一步执行 02-03（Spec 子文档模板），随后执行 02-04（分层读取集成与一致性校验）。
