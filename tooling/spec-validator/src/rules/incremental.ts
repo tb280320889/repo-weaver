@@ -16,6 +16,7 @@ export interface RegenResult {
   changed: string[];
   regenerate: string[];
   reasons: RegenReason[];
+  require_confirm: RegenReason[];
 }
 
 /**
@@ -35,19 +36,30 @@ export const REGEN_RULES: Record<string, string[]> = {
  * - regenerate 去重 + 字典序
  * - reasons 记录每条 source→target 映射
  * - 未知文件不产生映射
+ * - humanModified 中的 target 移入 require_confirm（不被自动覆盖）
  */
-export function computeRegenerationTargets(changedFiles: string[]): RegenResult {
+export function computeRegenerationTargets(
+  changedFiles: string[],
+  humanModified?: string[],
+): RegenResult {
   const uniqueChanged = [...new Set(changedFiles)].sort();
+  const humanSet = humanModified ? new Set(humanModified) : undefined;
 
   const reasons: RegenReason[] = [];
   const regenerateSet = new Set<string>();
+  const requireConfirm: RegenReason[] = [];
 
   for (const file of uniqueChanged) {
     const targets = REGEN_RULES[file];
     if (targets) {
       for (const target of targets) {
-        reasons.push({ source: file, target });
-        regenerateSet.add(target);
+        const reason: RegenReason = { source: file, target };
+        if (humanSet?.has(target)) {
+          requireConfirm.push(reason);
+        } else {
+          reasons.push(reason);
+          regenerateSet.add(target);
+        }
       }
     }
   }
@@ -56,5 +68,6 @@ export function computeRegenerationTargets(changedFiles: string[]): RegenResult 
     changed: uniqueChanged,
     regenerate: [...regenerateSet].sort(),
     reasons,
+    require_confirm: requireConfirm,
   };
 }
