@@ -1,0 +1,44 @@
+# STATES.yaml — Machine-readable state model 模板
+# 复制到 _myagents/specs/<feature-id>/STATES.yaml 并填写
+
+schema_version: 1
+kind: state-model
+layer: L3
+feature_id: ""    # 对应 INDEX.yaml 的 feature_id
+status: draft
+
+state_machine:
+  id: ""          # e.g. "onboarding_flow"
+  description: ""
+  initial: ""     # 初始状态名
+
+  states:
+    # 每个状态定义其可响应的事件和目标状态
+    # 示例：
+    #   idle:
+    #     description: "初始空闲态"
+    #     on:
+    #       START: collecting_profile
+    #   collecting_profile:
+    #     description: "用户填写资料"
+    #     on:
+    #       SUBMIT_VALID: validating
+    #       SUBMIT_INVALID: collecting_profile
+    #       CANCEL: cancelled
+    #   validating:
+    #     on:
+    #       VALIDATION_OK: completed
+    #       VALIDATION_ERROR: collecting_profile
+    #   completed:
+    #     description: "流程完成"
+    #   cancelled:
+    #     description: "用户取消"
+
+# 全局事件（可选）
+# global_events:
+#   TIMEOUT: error
+#   SYSTEM_ERROR: error
+
+# 状态到 ACCEPTANCE 的映射（可选）
+# acceptance_refs:
+#   completed: "ACCEPTANCE.md#scenario-completion"
