@@ -102,3 +102,14 @@ None - no external service configuration required.
 ---
 *Phase: 05-public/private-+-boundary-hardening*
 *Completed: 2026-03-20*
+
+## Self-Check: PASSED
+
+- [x] SUMMARY.md exists at `.planning/phases/05-public/05-03-SUMMARY.md`
+- [x] Commit 6613d25: Task 1 CLI subcommands
+- [x] Commit f4770b1: Task 2 validate-all pipeline
+- [x] Commit c714e89: Task 3 npm scripts
+- [x] Commit 1e819de: Metadata commit (SUMMARY + STATE + ROADMAP)
+- [x] 49/49 tests pass
+- [x] STATE.md updated (Phase 5 complete)
+- [x] ROADMAP.md updated (Phase 5 plan count 3/3)
