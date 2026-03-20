@@ -58,7 +58,12 @@ Plans:
 2. 两个系统都具备最小结构（src/tests/README/OWNERS/INTERFACE），新贡献者可直接上手。
 3. `systems.yaml` 中能看到 Rust/TS 系统注册信息并与实际目录对应。
 4. 维护者可验证“native toolchain first”在原型阶段已落地（非单工具强统）。
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — Rust API 原型：创建 rust-api 最小结构并验证 Cargo build/test 独立运行
+- [ ] 03-02-PLAN.md — TS Web 原型：创建 ts-web 最小结构并验证 npm build/test 独立运行
+- [ ] 03-03-PLAN.md — 系统注册：在 systems.yaml 注册 rust-api 与 ts-web 并校验路径/命令一致性
 
 ### Phase 4: Spec Compilation Trial + Validator Baseline
 **Goal**: 规格编译流程可被触发并受 gate 约束，基础 validator 能在生成后和 CI 拦截结构性错误。  
