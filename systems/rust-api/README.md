@@ -7,6 +7,8 @@
 - `cargo build`
 - `cargo build --manifest-path systems/rust-api/Cargo.toml`
 
+从仓库根目录执行时，使用 `--manifest-path` 指向本子系统。
+
 ## Test
 
 - `cargo test`
