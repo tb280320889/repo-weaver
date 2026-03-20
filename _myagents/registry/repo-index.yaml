@@ -27,3 +27,8 @@ entrypoints:
   agents: /AGENTS.md
   principles: /_myagents/product/principles.md
   bootstrap: /_myagents/profiles/bootstrap.yaml
+
+layering:
+  map: /_myagents/layer-map.yaml
+  read_order: "L0 → L1 → L2 → L3 → L4"
+  token_optimization: "layer-map 只含文档类型摘要，按需通过 INDEX.yaml 引用具体文件"
