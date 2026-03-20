@@ -1,9 +1,9 @@
 schema_version: 1
+layer: L0
 kind: layer-map
 doc_id: core-layer-map
 status: approved
 canonical: true
-layer: L0
 description: >
   L0-L4 分层读取映射。定义各层包含的文档类型，
   agent 按层消费以减少 token 消耗。
