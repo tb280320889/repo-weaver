@@ -75,7 +75,12 @@ Plans:
 3. 人类可在本地与 CI 中看到 schema/reference/traceability/依赖无环等校验结果并据此拦截错误变更。
 4. layer-map 错误、spec 缺字段、跳过 L0 读取等异常都有统一报错格式与降级/拦截行为。
 5. PRD/STATES 变更后触发的增量再生成范围可被明确预测（ACCEPTANCE/TASKGRAPH）。
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [ ] 04-01-PLAN.md — validator 核心基线：统一错误格式 + schema/reference/dependency 校验器
+- [ ] 04-02-PLAN.md — gate 流程：preflight 人类确认 + execution_ready + L0 拦截 + traceability
+- [ ] 04-03-PLAN.md — 增量规则与 CI：PRD/STATES 再生成映射 + 本地/CI 统一校验入口
 
 ### Phase 5: Public/Private + Boundary Hardening
 **Goal**: 仓库在公开协作场景下默认安全，agent 读写边界可执行且可审计。  
