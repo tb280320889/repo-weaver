@@ -48,17 +48,17 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Rust API Prototype
 
-- [ ] **RUST-01**: Cargo workspace 存在并配置正确
-- [ ] **RUST-02**: 基础 API 结构（src/、tests/、README.md、OWNERS.yaml、INTERFACE.md）
+- [x] **RUST-01**: Cargo workspace 存在并配置正确
+- [x] **RUST-02**: 基础 API 结构（src/、tests/、README.md、OWNERS.yaml、INTERFACE.md）
 - [ ] **RUST-03**: 系统注册到 systems.yaml
-- [ ] **RUST-04**: build + test 可运行
+- [x] **RUST-04**: build + test 可运行
 
 ### TS Web Prototype
 
-- [ ] **TS-01**: package.json 存在并配置正确
-- [ ] **TS-02**: 基础 Web 结构（src/、tests/、README.md、OWNERS.yaml、INTERFACE.md）
+- [x] **TS-01**: package.json 存在并配置正确
+- [x] **TS-02**: 基础 Web 结构（src/、tests/、README.md、OWNERS.yaml、INTERFACE.md）
 - [ ] **TS-03**: 系统注册到 systems.yaml
-- [ ] **TS-04**: build + test 可运行
+- [x] **TS-04**: build + test 可运行
 
 ### Public/Private Split
 
@@ -157,14 +157,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | VAL-05 | Phase 5 | Pending |
 | VAL-06 | Phase 4 | Pending |
 | VAL-07 | Phase 4 | Pending |
-| RUST-01 | Phase 3 | Pending |
-| RUST-02 | Phase 3 | Pending |
+| RUST-01 | Phase 3 | Complete |
+| RUST-02 | Phase 3 | Complete |
 | RUST-03 | Phase 3 | Pending |
-| RUST-04 | Phase 3 | Pending |
-| TS-01 | Phase 3 | Pending |
-| TS-02 | Phase 3 | Pending |
+| RUST-04 | Phase 3 | Complete |
+| TS-01 | Phase 3 | Complete |
+| TS-02 | Phase 3 | Complete |
 | TS-03 | Phase 3 | Pending |
-| TS-04 | Phase 3 | Pending |
+| TS-04 | Phase 3 | Complete |
 | SPLIT-01 | Phase 5 | Pending |
 | SPLIT-02 | Phase 5 | Pending |
 | SPLIT-03 | Phase 5 | Pending |

@@ -3,19 +3,19 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-20T07:49:36.015Z"
+last_updated: "2026-03-20T09:19:09.916Z"
 progress:
   total_phases: 6
   completed_phases: 1
-  total_plans: 7
-  completed_plans: 4
+  total_plans: 10
+  completed_plans: 6
 ---
 
 # STATE: repo-weaver
 
 **Last Updated:** 2026-03-20
-**Project Phase:** 2 / 6
-**Overall Status:** Phase 2 Planned
+**Project Phase:** 3 / 6
+**Overall Status:** Phase 3 Executing
 
 ## Project Reference
 
@@ -23,12 +23,12 @@ progress:
 让 agent 以零歧义方式理解、编译和实现仓库结构。
 
 **Current Focus**  
-Phase 2 执行中：已完成 02-01~02-03（分层骨架 + INDEX 入口 + Spec 子模板五件套），下一步推进 02-04 分层读取集成与一致性校验。
+Phase 3 执行中：已完成 03-01（Rust API 最小执行原型），下一步推进 03-02（TS Web 原型）与 03-03（systems.yaml 注册）。
 
 ## Current Position
 
-Phase: 02 (l0-l4-spec-contract) — EXECUTING
-Plan: 4 of 4
+Phase: 03 (adapter-+-execution-prototype) — EXECUTING
+Plan: 2 of 3
 
 ## Performance Metrics
 
@@ -53,6 +53,8 @@ Plan: 4 of 4
 9. read_first 依赖缺失时优先按 Rule 3 补齐阻塞项，再继续当前任务实现。
 10. Spec 子文档模板统一落在 `_myagents/spec-templates/` 并强制 `layer: L3`，保证分层契约一致。
 11. ACCEPTANCE 模板默认内嵌“可验证语言”约束，验收标准禁止模糊描述。
+12. Rust 原型阶段采用单 crate Cargo 配置（无 workspace/无 Web 框架）以最小化执行面复杂度。
+13. 从仓库根目录执行 Rust 子系统命令统一使用 `--manifest-path`，确保 native toolchain 边界清晰可审计。
 
 ### Active TODOs (Roadmap-level)
 
@@ -77,6 +79,10 @@ Plan: 4 of 4
 - 生成 `02-02-SUMMARY.md`，记录 Rule 3 阻塞修复（补建 layer-map 依赖）与自检结果
 - 完成 02-03：创建 PRD/UX/STATES/TASKGRAPH/ACCEPTANCE 五个模板文件，满足 SPEC-03~SPEC-07
 - 生成 `02-03-SUMMARY.md`，记录 5 个任务原子提交与自检通过结果
+- 完成 03-01：创建 `systems/rust-api` 最小骨架（Cargo.toml、README、OWNERS、INTERFACE）
+- 完成 03-01：实现 `health_check()` 与集成测试 `health_check_returns_ok`
+- 完成 03-01：验证 `cargo build/test --manifest-path systems/rust-api/Cargo.toml` 可在仓库根目录独立运行
+- 生成 `03-01-SUMMARY.md`，记录 4 个任务级提交（含 TDD RED/GREEN）与偏差修复（.gitignore）
 
 ### What Was Completed This Session (Phase 1 Context)
 
@@ -93,8 +99,8 @@ Plan: 4 of 4
 
 ### Next Command
 
-`/gsd-execute-phase 2`（继续 02-04）
+`/gsd-execute-phase 3`（继续 03-02）
 
 ### Resume Notes
 
-Phase 2 已完成 02-01、02-02、02-03（3/4）。下一步执行 02-04（分层读取集成与一致性校验），收口 LAYER-03/LAYER-04。
+Phase 3 已完成 03-01（1/3）。下一步执行 03-02（TS Web 原型），随后执行 03-03 完成 systems.yaml 注册与一致性校验。

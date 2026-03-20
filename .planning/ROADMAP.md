@@ -104,7 +104,7 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Control Plane + Skeleton Init | 3/3 | Complete | 2026-03-20 |
 | 2. L0-L4 + Spec Contract | 3/4 | In Progress | - |
-| 3. Adapter + Execution Prototype | 0/3 | Not started | - |
+| 3. Adapter + Execution Prototype | 2/3 | In Progress|  |
 | 4. Spec Compilation Trial + Validator Baseline | 0/5 | Not started | - |
 | 5. Public/Private + Boundary Hardening | 0/4 | Not started | - |
 | 6. Upgrade/Incremental Policy | 0/2 | Not started | - |
