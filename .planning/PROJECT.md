@@ -22,14 +22,14 @@ repo-weaver 是一个**框架无关的 AI-First Monorepo Blueprint 标准**—�
 - [x] INDEX.yaml → PRD/UX/STATES/ACCEPTANCE/TASKGRAPH 规范落地 — Validated in Phase 02
 - [x] Rust API + TS Web 最小原型实现 — Validated in Phase 03
 - [x] 基础 validators 实现（schema、reference、traceability、dependency） — Validated in Phase 04
+- [x] Public/Private split 完整实现 — Validated in Phase 05
+- [x] 运行时读写边界校验（agents.yaml 规则 + 校验脚本） — Validated in Phase 05
 
 ### Active
 
 - [ ] `_myagents/` 控制面全目录设计落地
 - [ ] `bootstrap` profile 落地
 - [ ] Spec Compilation 流程实现（检测 → 人类确认 → 编译）
-- [ ] 运行时读写边界校验（agents.yaml 规则 + 校验脚本）
-- [ ] Public/Private split 完整实现
 
 ### Out of Scope
 
@@ -72,4 +72,4 @@ repo-weaver 是一个**框架无关的 AI-First Monorepo Blueprint 标准**—�
 | Rust + TS Web 原型 | 从一开始验证跨语言适配 | ✓ Phase 03 |
 
 ---
-*Last updated: 2026-03-20 after Phase 04 completion*
+*Last updated: 2026-03-20 after Phase 05 completion*
