@@ -6,8 +6,10 @@
 
 - `npm run build`
 - `npm test`
+- `npm --prefix systems/ts-web run build`
+- `npm --prefix systems/ts-web test`
 
 ## Notes
 
 - 仅使用 npm + TypeScript + Vitest。
-- 不依赖 Cargo。
+- TS 路径不需要 Cargo。
