@@ -1,0 +1,59 @@
+schema_version: 1
+kind: layer-map
+doc_id: core-layer-map
+status: approved
+canonical: true
+layer: L0
+description: >
+  L0-L4 分层读取映射。定义各层包含的文档类型，
+  agent 按层消费以减少 token 消耗。
+layers:
+  L0:
+    name: registry
+    description: "仓库全局控制索引与角色边界定义"
+    document_types:
+      - repo-index.yaml
+      - agents.yaml
+    consumer_agents: [all]
+  L1:
+    name: profile-and-product
+    description: "Profile 与产品原则"
+    document_types:
+      - "profiles/*.yaml"
+      - product/principles.md
+      - "quality/*.md"
+      - "architecture/*.md"
+    consumer_agents: [all]
+  L2:
+    name: spec-entry
+    description: "Feature 规格单点入口"
+    document_types:
+      - "specs/*/INDEX.yaml"
+    consumer_agents: [spec-compiler, planner, implementer, qa-planner, doc-writer]
+  L3:
+    name: spec-documents
+    description: "Feature 规格子文档（PRD, UX, STATES, API, ACCEPTANCE, TESTPLAN, TASKGRAPH, TRACE）"
+    document_types:
+      - "specs/*/PRD.md"
+      - "specs/*/UX.md"
+      - "specs/*/STATES.yaml"
+      - "specs/*/API.yaml"
+      - "specs/*/ACCEPTANCE.md"
+      - "specs/*/TESTPLAN.md"
+      - "specs/*/TASKGRAPH.yaml"
+      - "specs/*/TRACE.yaml"
+      - "specs/*/NOTES.md"
+    consumer_agents: [spec-compiler, planner, implementer, qa-planner, doc-writer]
+  L4:
+    name: execution
+    description: "执行面：系统与模块实现代码"
+    document_types:
+      - "systems/**"
+      - "modules/**"
+      - "tooling/**"
+      - "scripts/**"
+    consumer_agents: [implementer, qa-planner]
+read_order: "L0 → L1 → L2 → L3 → L4"
+token_optimization:
+  principle: "layer-map 只含文档类型摘要，不含每个文件的完整路径"
+  reason: "避免在 L0 层就加载所有文件路径信息，按需通过 INDEX.yaml 引用具体文件"
