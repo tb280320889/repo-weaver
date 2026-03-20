@@ -1,4 +1,5 @@
 # Node/TypeScript generated artifacts
+node_modules/
 systems/ts-web/node_modules/
 systems/ts-web/dist/
 tooling/spec-validator/node_modules/
