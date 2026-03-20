@@ -3,19 +3,19 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-20T09:35:10.434Z"
+last_updated: "2026-03-20T11:28:18.000Z"
 progress:
   total_phases: 6
   completed_phases: 2
-  total_plans: 10
-  completed_plans: 7
+  total_plans: 13
+  completed_plans: 9
 ---
 
 # STATE: repo-weaver
 
 **Last Updated:** 2026-03-20
-**Project Phase:** 3 / 6
-**Overall Status:** Phase 3 Complete
+**Project Phase:** 4 / 6
+**Overall Status:** Phase 4 Complete
 
 ## Project Reference
 
@@ -23,12 +23,12 @@ progress:
 让 agent 以零歧义方式理解、编译和实现仓库结构。
 
 **Current Focus**  
-Phase 3 已完成（03-01/03-02/03-03），当前进入 Phase 4 准备阶段（spec compilation trial + validator baseline）。
+Phase 4 全部完成：04-01 validator 核心、04-02 preflight/gate、04-03 增量规则+CI。准备进入 Phase 5。
 
 ## Current Position
 
-Phase: 04 (spec-compilation-trial-+-validator-baseline) — READY
-Plan: 1 of 5
+Phase: 04 (spec-compilation-trial-+-validator-baseline) — COMPLETE
+Plan: 3 of 3
 
 ## Performance Metrics
 
@@ -59,6 +59,10 @@ Plan: 1 of 5
 15. TS 行为实现采用 TDD（RED→GREEN）拆分提交，确保测试先于实现落地。
 16. 根级 `systems.yaml` 作为跨栈执行入口，统一登记 rust-api/ts-web 的路径与元信息。
 17. systems 注册命令坚持 native toolchain first：Rust 用 Cargo `--manifest-path`，TS 用 npm `--prefix`。
+18. spec-validator 的 `validate:all` 固定执行顺序为 schema → reference → dependency，避免后置校验漏报。
+19. depends_on 环检测采用 graphlib 并在错误对象中显式回填 requirement_ids（SPEC-10 / VAL-06）。
+20. `validate:all` 扩展后固定执行顺序为 schema → reference → dependency → traceability，traceability 为可选扩展。
+21. compile 命令仅允许 `--confirm=true` 显式绕过缺失文档检查，禁止默认 auto-confirm。
 
 ### Active TODOs (Roadmap-level)
 
@@ -91,6 +95,10 @@ Plan: 1 of 5
 - 完成 03-02：按 TDD 落地 `healthCheck` 测试与实现（RED/GREEN）
 - 完成 03-02：验证 `npm --prefix systems/ts-web run build` 与 `npm --prefix systems/ts-web test` 独立通过
 - 生成 `03-02-SUMMARY.md`，记录 4 个任务级提交（含 TDD RED/GREEN）与阻塞修复
+- 完成 04-02：实现 preflight（检测缺失文档→人类确认→编译触发）、execution_ready gate（阻断未就绪实现入口）、L0 读取顺序检查
+- 完成 04-02：实现 traceability 校验器（PRD→UX→STATES→ACCEPTANCE→TESTPLAN→TASKGRAPH 链路验证）
+- 完成 04-02：CLI 子命令集成（preflight/compile/gate/trace/validate:all），32 测试全部通过
+- 生成 `04-02-SUMMARY.md`，记录 3 个 TDD 任务级提交与自检通过结果
 
 ### What Was Completed This Session (Phase 1 Context)
 
@@ -107,8 +115,8 @@ Plan: 1 of 5
 
 ### Next Command
 
-`/gsd-plan-phase 4` 或 `/gsd-execute-phase 4`
+`/gsd-execute-phase 4`
 
 ### Resume Notes
 
-Phase 3 三个计划均已完成，`systems.yaml` 已注册 rust-api/ts-web 并通过 build/test 交叉验证。下一步进入 Phase 4，建立 spec 编译试跑与 validator 基线。
+04-01 已完成（validator 核心基线）。04-02 已完成（preflight 人类确认 + execution_ready gate + L0 拦截 + traceability 校验）。继续执行 04-03，Phase 4 最后一个计划。

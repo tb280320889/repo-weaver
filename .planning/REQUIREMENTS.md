@@ -32,19 +32,19 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **SPEC-05**: STATES.yaml 模板存在并定义 machine-readable state model
 - [x] **SPEC-06**: TASKGRAPH.yaml 模板存在并定义 tasks、depends_on、affects、done_when
 - [x] **SPEC-07**: ACCEPTANCE.md 模板存在并用可验证语言定义验收标准
-- [ ] **SPEC-08**: Spec 编译触发机制：agent 检测到 INDEX.yaml 存在但 PRD.md 缺失 → 提示人类确认 → 进入编译
-- [ ] **SPEC-09**: execution_ready 字段控制是否允许进入实现（false = 禁止）
-- [ ] **SPEC-10**: Spec 依赖图可通过 validator 验证无环
+- [x] **SPEC-08**: Spec 编译触发机制：agent 检测到 INDEX.yaml 存在但 PRD.md 缺失 → 提示人类确认 → 进入编译
+- [x] **SPEC-09**: execution_ready 字段控制是否允许进入实现（false = 禁止）
+- [x] **SPEC-10**: Spec 依赖图可通过 validator 验证无环
 
 ### Validators
 
-- [ ] **VAL-01**: Schema validator — 所有 INDEX.yaml/frontmatter 符合 schema
-- [ ] **VAL-02**: Reference validator — 所有 instruction_refs 可解析，canonical_docs 路径存在
-- [ ] **VAL-03**: Traceability validator — PRD→UX→STATES→API→ACCEPTANCE→TESTPLAN→TASKGRAPH 链路完整
+- [x] **VAL-01**: Schema validator — 所有 INDEX.yaml/frontmatter 符合 schema
+- [x] **VAL-02**: Reference validator — 所有 instruction_refs 可解析，canonical_docs 路径存在
+- [x] **VAL-03**: Traceability validator — PRD→UX→STATES→API→ACCEPTANCE→TESTPLAN→TASKGRAPH 链路完整
 - [ ] **VAL-04**: Public-safety validator — public/ 中不得引用 private 文件
 - [ ] **VAL-05**: Ownership validator — 每个 system/module 必须有 owner
-- [ ] **VAL-06**: Dependency validator — Spec 依赖图无环
-- [ ] **VAL-07**: Validators 在生成后和 CI 中运行
+- [x] **VAL-06**: Dependency validator — Spec 依赖图无环
+- [x] **VAL-07**: Validators 在生成后和 CI 中运行
 
 ### Rust API Prototype
 
@@ -68,9 +68,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Agent Error Handling (from TODOS)
 
-- [ ] **ERR-01**: 定义 layer-map 格式错误时的 agent 处理行为（报错格式、人类提示方式、降级策略）
-- [ ] **ERR-02**: 定义 spec 编译缺字段时的 agent 处理行为
-- [ ] **ERR-03**: 定义读取顺序跳过 L0 时的拦截机制
+- [x] **ERR-01**: 定义 layer-map 格式错误时的 agent 处理行为（报错格式、人类提示方式、降级策略）
+- [x] **ERR-02**: 定义 spec 编译缺字段时的 agent 处理行为
+- [x] **ERR-03**: 定义读取顺序跳过 L0 时的拦截机制
 
 ### Read/Write Boundary (from TODOS)
 
@@ -147,16 +147,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SPEC-05 | Phase 2 | Planned |
 | SPEC-06 | Phase 2 | Planned |
 | SPEC-07 | Phase 2 | Planned |
-| SPEC-08 | Phase 4 | Pending |
-| SPEC-09 | Phase 4 | Pending |
-| SPEC-10 | Phase 4 | Pending |
-| VAL-01 | Phase 4 | Pending |
-| VAL-02 | Phase 4 | Pending |
-| VAL-03 | Phase 4 | Pending |
+| SPEC-08 | Phase 4 | Complete |
+| SPEC-09 | Phase 4 | Complete |
+| SPEC-10 | Phase 4 | Complete |
+| VAL-01 | Phase 4 | Complete |
+| VAL-02 | Phase 4 | Complete |
+| VAL-03 | Phase 4 | Complete |
 | VAL-04 | Phase 5 | Pending |
 | VAL-05 | Phase 5 | Pending |
-| VAL-06 | Phase 4 | Pending |
-| VAL-07 | Phase 4 | Pending |
+| VAL-06 | Phase 4 | Complete |
+| VAL-07 | Phase 4 | Complete |
 | RUST-01 | Phase 3 | Complete |
 | RUST-02 | Phase 3 | Complete |
 | RUST-03 | Phase 3 | Complete |
@@ -168,9 +168,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SPLIT-01 | Phase 5 | Pending |
 | SPLIT-02 | Phase 5 | Pending |
 | SPLIT-03 | Phase 5 | Pending |
-| ERR-01 | Phase 4 | Pending |
-| ERR-02 | Phase 4 | Pending |
-| ERR-03 | Phase 4 | Pending |
+| ERR-01 | Phase 4 | Complete |
+| ERR-02 | Phase 4 | Complete |
+| ERR-03 | Phase 4 | Complete |
 | BOUND-01 | Phase 5 | Pending |
 | BOUND-02 | Phase 5 | Pending |
 | BOUND-03 | Phase 5 | Pending |
