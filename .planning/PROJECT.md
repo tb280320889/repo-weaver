@@ -17,15 +17,14 @@ repo-weaver 是一个**框架无关的 AI-First Monorepo Blueprint 标准**—�
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] L0-L4 分层规范定义完成（frontmatter + layer-map.yaml 混合方案） — Validated in Phase 02
+- [x] `AGENTS.md` 规范落地（分层读取顺序 + 修改规则） — Validated in Phase 02
+- [x] INDEX.yaml → PRD/UX/STATES/ACCEPTANCE/TASKGRAPH 规范落地 — Validated in Phase 02
 
 ### Active
 
-- [ ] L0-L4 分层规范定义完成（frontmatter + layer-map.yaml 混合方案）
 - [ ] `_myagents/` 控制面全目录设计落地
-- [ ] `AGENTS.md` 规范落地（分层读取顺序 + 修改规则）
 - [ ] `bootstrap` profile 落地
-- [ ] INDEX.yaml → PRD/UX/STATES/ACCEPTANCE/TASKGRAPH 规范落地
 - [ ] Rust API + TS Web 最小原型实现
 - [ ] Spec Compilation 流程实现（检测 → 人类确认 → 编译）
 - [ ] 基础 validators 实现（schema、reference、traceability、public-safety）
@@ -67,10 +66,10 @@ repo-weaver 是一个**框架无关的 AI-First Monorepo Blueprint 标准**—�
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | 混合 B+C 实现路径 | 用原型验证分层机制，边做边固化 spec | — Pending |
-| frontmatter + layer-map 混合分层 | 解决 token 消耗 + 维护负担双重问题 | — Pending |
-| INDEX.yaml 单一真相源 | 符合 canonical first 设计原则 | — Pending |
+| frontmatter + layer-map 混合分层 | 解决 token 消耗 + 维护负担双重问题 | ✓ Phase 02 |
+| INDEX.yaml 单一真相源 | 符合 canonical first 设计原则 | ✓ Phase 02 |
 | 完整 public/private split | 在 agent 时代不存在过度设计，只有灰区 | — Pending |
 | Rust + TS Web 原型 | 从一开始验证跨语言适配 | — Pending |
 
 ---
-*Last updated: 2026-03-20 after initialization*
+*Last updated: 2026-03-20 after Phase 02 completion*
