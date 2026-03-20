@@ -41,8 +41,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **VAL-01**: Schema validator — 所有 INDEX.yaml/frontmatter 符合 schema
 - [x] **VAL-02**: Reference validator — 所有 instruction_refs 可解析，canonical_docs 路径存在
 - [x] **VAL-03**: Traceability validator — PRD→UX→STATES→API→ACCEPTANCE→TESTPLAN→TASKGRAPH 链路完整
-- [ ] **VAL-04**: Public-safety validator — public/ 中不得引用 private 文件
-- [ ] **VAL-05**: Ownership validator — 每个 system/module 必须有 owner
+- [x] **VAL-04**: Public-safety validator — public/ 中不得引用 private 文件
+- [x] **VAL-05**: Ownership validator — 每个 system/module 必须有 owner
 - [x] **VAL-06**: Dependency validator — Spec 依赖图无环
 - [x] **VAL-07**: Validators 在生成后和 CI 中运行
 
@@ -64,7 +64,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **SPLIT-01**: _myagents/public/ 目录存在
 - [x] **SPLIT-02**: 每个文档 frontmatter 包含 visibility 字段（public/private）
-- [ ] **SPLIT-03**: Public-safety validator 可扫描 public/ 中的引用关系
+- [x] **SPLIT-03**: Public-safety validator 可扫描 public/ 中的引用关系
 
 ### Agent Error Handling (from TODOS)
 
@@ -75,8 +75,8 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Read/Write Boundary (from TODOS)
 
 - [x] **BOUND-01**: agents.yaml 定义每个 agent 角色的 reads/writes/forbidden 区域
-- [ ] **BOUND-02**: 运行时校验脚本可检查 agent 操作是否符合边界定义
-- [ ] **BOUND-03**: spec-compiler 不得修改 systems/*，implementer 不得修改 _myagents/specs/*
+- [x] **BOUND-02**: 运行时校验脚本可检查 agent 操作是否符合边界定义
+- [x] **BOUND-03**: spec-compiler 不得修改 systems/*，implementer 不得修改 _myagents/specs/*
 
 ### Incremental Update (from TODOS)
 
@@ -153,8 +153,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | VAL-01 | Phase 4 | Complete |
 | VAL-02 | Phase 4 | Complete |
 | VAL-03 | Phase 4 | Complete |
-| VAL-04 | Phase 5 | Pending |
-| VAL-05 | Phase 5 | Pending |
+| VAL-04 | Phase 5 | Complete |
+| VAL-05 | Phase 5 | Complete |
 | VAL-06 | Phase 4 | Complete |
 | VAL-07 | Phase 4 | Complete |
 | RUST-01 | Phase 3 | Complete |
@@ -167,13 +167,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TS-04 | Phase 3 | Complete |
 | SPLIT-01 | Phase 5 | Complete |
 | SPLIT-02 | Phase 5 | Complete |
-| SPLIT-03 | Phase 5 | Pending |
+| SPLIT-03 | Phase 5 | Complete |
 | ERR-01 | Phase 4 | Complete |
 | ERR-02 | Phase 4 | Complete |
 | ERR-03 | Phase 4 | Complete |
 | BOUND-01 | Phase 5 | Complete |
-| BOUND-02 | Phase 5 | Pending |
-| BOUND-03 | Phase 5 | Pending |
+| BOUND-02 | Phase 5 | Complete |
+| BOUND-03 | Phase 5 | Complete |
 | UPD-01 | Phase 4 | Complete |
 | UPD-02 | Phase 4 | Complete |
 | UPD-03 | Phase 4 | Complete |

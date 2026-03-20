@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-20T12:12:00Z"
+last_updated: "2026-03-20T12:34:07.381Z"
 progress:
   total_phases: 6
-  completed_phases: 4
+  completed_phases: 3
   total_plans: 16
-  completed_plans: 11
+  completed_plans: 12
 ---
 
 # STATE: repo-weaver
@@ -23,12 +23,12 @@ progress:
 让 agent 以零歧义方式理解、编译和实现仓库结构。
 
 **Current Focus**  
-Phase 5 执行中：05-01 public/ 目录创建 + visibility 注入 + agents.yaml 边界审计完成。准备 05-02（TDD 实现 public-safety/ownership/boundary 验证器）。
+Phase 5 执行中：05-01 + 05-02 完成。05-01 创建 public/ + visibility + BOUND-01 审计。05-02 TDD 交付 public-safety/ownership/boundary 验证器（49 tests pass）。准备 05-03。
 
 ## Current Position
 
 Phase: 05 (public/private-+-boundary-hardening) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3 (05-02 complete, 05-03 pending)
 
 ## Performance Metrics
 
@@ -67,6 +67,8 @@ Plan: 2 of 3
 23. CLI `--changed` 支持空格和逗号两种分隔符，降低使用摩擦，保证 CI 与本地调用方式一致。
 24. spec-templates 标记为 visibility: public（模板可安全公开复用），registry/profiles/product 标记为 private。
 25. public/ 投影文档禁止引用 registry/prompts/specs 内部路径，落实原则 4 "Public-Safe by Design"。
+26. matchPath glob 匹配中 `*` 匹配一个或多个路径段（非标准 glob 单段语义），确保 `/_myagents/specs/*` 可拦截嵌套写入路径。
+27. 三个新验证器（public-safety/ownership/boundary）均遵循 ValidatorFn 签名并返回 ValidationError[] 含 requirement_ids。
 
 ### Active TODOs (Roadmap-level)
 
@@ -89,6 +91,11 @@ Plan: 2 of 3
 - 完成 05-01：agents.yaml 五角色边界审计通过（BOUND-01，7 项检查全部 PASS）
 - 生成 `05-01-SUMMARY.md`，记录 2 个任务级提交与审计结果
 - REQUIREMENTS 勾选：SPLIT-01、SPLIT-02、BOUND-01
+- 完成 05-02：TDD 实现 public-safety 验证器（6 tests, ERR-PUBLIC-PRIVATE-REF, commit 0c18814）
+- 完成 05-02：TDD 实现 ownership 验证器（5 tests, ERR-OWNERSHIP-MISSING, commit bb96389）
+- 完成 05-02：TDD 实现 boundary 验证器（6 tests, ERR-BOUNDARY-WRITE-FORBIDDEN/INCOMPLETE, commit a39956e）
+- 生成 `05-02-SUMMARY.md`，记录 3 个 TDD 任务级提交，49/49 tests pass
+- REQUIREMENTS 勾选：SPLIT-03、VAL-04、VAL-05、BOUND-02、BOUND-03
 
 ### What Was Completed This Session (Phase 2-4 Context)
 
@@ -132,8 +139,8 @@ Plan: 2 of 3
 
 ### Next Command
 
-`/gsd-execute-phase 5` (继续 05-02 TDD 验证器)
+`/gsd-execute-phase 5` (继续 05-03)
 
 ### Resume Notes
 
-Phase 4 全部完成（04-01/04-02/04-03）。Phase 5 进行中：05-01 完成（public/ + visibility + BOUND-01）。准备 05-02（TDD public-safety/ownership/boundary 验证器）。
+Phase 4 全部完成（04-01/04-02/04-03）。Phase 5 进行中：05-01 + 05-02 完成。05-03 为最后一个计划。
