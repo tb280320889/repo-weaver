@@ -1,8 +1,14 @@
+import { execSync } from "node:child_process";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   REGEN_RULES,
   computeRegenerationTargets,
 } from "../src/rules/incremental.js";
+import {
+  createValidationError,
+  renderValidationError,
+} from "../src/errors/format.js";
 
 describe("REGEN_RULES", () => {
   it("PRD.md 映射到 ACCEPTANCE.md", () => {
@@ -60,5 +66,89 @@ describe("computeRegenerationTargets", () => {
     expect(result.changed).toEqual([]);
     expect(result.regenerate).toEqual([]);
     expect(result.reasons).toEqual([]);
+  });
+});
+
+describe("ERR-INCREMENTAL-INVALID-INPUT 错误格式", () => {
+  it("空 --changed 返回统一错误 envelope", () => {
+    const error = createValidationError({
+      code: "ERR-INCREMENTAL-INVALID-INPUT",
+      severity: "error",
+      message: "--changed 参数为空",
+      hint: "示例: --changed PRD.md STATES.yaml",
+      requirement_ids: ["UPD-01"],
+    });
+
+    const rendered = renderValidationError(error);
+    expect(rendered).toContain("ERR-INCREMENTAL-INVALID-INPUT");
+    expect(rendered).toContain("--changed 参数为空");
+    expect(rendered).toContain("hint=");
+  });
+
+  it("未知文档返回统一错误 envelope", () => {
+    const error = createValidationError({
+      code: "ERR-INCREMENTAL-INVALID-INPUT",
+      severity: "error",
+      message: "未知文档: README.md",
+      hint: "合法文档: PRD.md, STATES.yaml",
+      file: "README.md",
+      requirement_ids: ["UPD-01"],
+    });
+
+    const rendered = renderValidationError(error);
+    expect(rendered).toContain("ERR-INCREMENTAL-INVALID-INPUT");
+    expect(rendered).toContain("README.md");
+    expect(rendered).toContain("hint=");
+  });
+});
+
+describe("CLI: validate:incremental", () => {
+  const cli = resolve(__dirname, "../src/cli.ts");
+  const npx = process.platform === "win32" ? "npx" : "npx";
+
+  function runCli(args: string): {
+    stdout: string;
+    stderr: string;
+    status: number;
+  } {
+    try {
+      const stdout = execSync(`${npx} tsx ${cli} incremental ${args}`, {
+        encoding: "utf8",
+        cwd: resolve(__dirname, ".."),
+      });
+      return { stdout, stderr: "", status: 0 };
+    } catch (err: any) {
+      return {
+        stdout: err.stdout ?? "",
+        stderr: err.stderr ?? "",
+        status: err.status ?? 1,
+      };
+    }
+  }
+
+  it("--changed PRD.md 输出包含 ACCEPTANCE.md", () => {
+    const { stdout, status } = runCli("--changed PRD.md");
+    expect(status).toBe(0);
+    const parsed = JSON.parse(stdout);
+    expect(parsed.regenerate).toContain("ACCEPTANCE.md");
+  });
+
+  it("--changed STATES.yaml,TASKGRAPH.yaml 输出包含 TASKGRAPH.yaml", () => {
+    const { stdout, status } = runCli("--changed STATES.yaml");
+    expect(status).toBe(0);
+    const parsed = JSON.parse(stdout);
+    expect(parsed.regenerate).toContain("TASKGRAPH.yaml");
+  });
+
+  it("空 --changed 返回错误退出码与 ERR-INCREMENTAL-INVALID-INPUT", () => {
+    const { stderr, status } = runCli("");
+    expect(status).not.toBe(0);
+    expect(stderr).toContain("ERR-INCREMENTAL-INVALID-INPUT");
+  });
+
+  it("未知文档返回错误退出码", () => {
+    const { stderr, status } = runCli("--changed README.md");
+    expect(status).not.toBe(0);
+    expect(stderr).toContain("ERR-INCREMENTAL-INVALID-INPUT");
   });
 });

@@ -47,12 +47,21 @@ function hasFlag(flag: string): boolean {
   return process.argv.includes(flag);
 }
 
-function getFlagValue(flag: string): string | undefined {
+/**
+ * 收集 --flag 后的所有值，直到下一个 -- 开头的参数或 argv 结束。
+ * 支持空格分隔（--changed PRD.md STATES.yaml）和逗号分隔（--changed PRD.md,STATES.yaml）。
+ */
+function getFlagValues(flag: string): string[] {
   const idx = process.argv.indexOf(flag);
-  if (idx !== -1 && idx + 1 < process.argv.length) {
-    return process.argv[idx + 1];
+  if (idx === -1) return [];
+  const values: string[] = [];
+  for (let i = idx + 1; i < process.argv.length; i++) {
+    const arg = process.argv[i];
+    if (arg.startsWith("--")) break;
+    values.push(arg);
   }
-  return undefined;
+  // 同时支持逗号分隔：把每个值再按逗号拆开
+  return values.flatMap((v) => v.split(",").map((s) => s.trim()).filter(Boolean));
 }
 
 /**
@@ -123,8 +132,8 @@ async function main(): Promise<void> {
 
   // --- Incremental ---
   if (mode === "incremental") {
-    const changedRaw = getFlagValue("--changed");
-    if (!changedRaw) {
+    const changedFiles = getFlagValues("--changed");
+    if (changedFiles.length === 0) {
       const error = createValidationError({
         code: "ERR-INCREMENTAL-INVALID-INPUT",
         severity: "error",
@@ -137,7 +146,6 @@ async function main(): Promise<void> {
       return;
     }
 
-    const changedFiles = changedRaw.split(",").map((s) => s.trim()).filter(Boolean);
     const unknowns = changedFiles.filter((f) => !KNOWN_DOCUMENTS.has(f));
     if (unknowns.length > 0) {
       const error = createValidationError({
