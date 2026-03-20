@@ -6,9 +6,9 @@ status: unknown
 last_updated: "2026-03-20T11:28:18.000Z"
 progress:
   total_phases: 6
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 13
-  completed_plans: 9
+  completed_plans: 11
 ---
 
 # STATE: repo-weaver
@@ -63,6 +63,8 @@ Plan: 3 of 3
 19. depends_on 环检测采用 graphlib 并在错误对象中显式回填 requirement_ids（SPEC-10 / VAL-06）。
 20. `validate:all` 扩展后固定执行顺序为 schema → reference → dependency → traceability，traceability 为可选扩展。
 21. compile 命令仅允许 `--confirm=true` 显式绕过缺失文档检查，禁止默认 auto-confirm。
+22. 增量再生成采用显式规则表（REGEN_RULES），禁用启发式猜测，保证可预测、可审计、可测试。
+23. CLI `--changed` 支持空格和逗号两种分隔符，降低使用摩擦，保证 CI 与本地调用方式一致。
 
 ### Active TODOs (Roadmap-level)
 
@@ -99,6 +101,11 @@ Plan: 3 of 3
 - 完成 04-02：实现 traceability 校验器（PRD→UX→STATES→ACCEPTANCE→TESTPLAN→TASKGRAPH 链路验证）
 - 完成 04-02：CLI 子命令集成（preflight/compile/gate/trace/validate:all），32 测试全部通过
 - 生成 `04-02-SUMMARY.md`，记录 3 个 TDD 任务级提交与自检通过结果
+- 完成 04-03：TDD 实现增量规则引擎（REGEN_RULES + computeRegenerationTargets），UPD-01/02/03
+- 完成 04-03：CLI `validate:incremental` 子命令，支持 --changed 空格/逗号分隔输入
+- 完成 04-03：GitHub Actions CI 工作流（push/PR 触发，validate:all + incremental + tests）
+- 生成 `04-03-SUMMARY.md`，记录 4 个任务级提交（RED/GREEN/CLI/CI）与自检通过结果
+- REQUIREMENTS 勾选：UPD-01、UPD-02、UPD-03、VAL-07
 
 ### What Was Completed This Session (Phase 1 Context)
 
@@ -115,8 +122,8 @@ Plan: 3 of 3
 
 ### Next Command
 
-`/gsd-execute-phase 4`
+`/gsd-verify-work 4`
 
 ### Resume Notes
 
-04-01 已完成（validator 核心基线）。04-02 已完成（preflight 人类确认 + execution_ready gate + L0 拦截 + traceability 校验）。继续执行 04-03，Phase 4 最后一个计划。
+Phase 4 全部完成（04-01 validator 核心、04-02 preflight/gate、04-03 增量规则+CI）。准备进入 Phase 5（边界审计与增量升级策略）。

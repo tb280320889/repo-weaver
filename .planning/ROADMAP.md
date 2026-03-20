@@ -9,7 +9,7 @@
 - [x] **Phase 1: Control Plane + Skeleton Init** - 建立 agent 入口、控制面真相源与仓库初始化骨架。
 - [ ] **Phase 2: L0-L4 + Spec Contract** - 固化分层读取契约与 INDEX→规范文档模板链路。
 - [x] **Phase 3: Adapter + Execution Prototype** - 打通 Rust API 与 TS Web 最小执行原型并注册到系统清单。 (completed 2026-03-20)
-- [ ] **Phase 4: Spec Compilation Trial + Validator Baseline** - 完成 spec 编译试跑、execution_ready gate 与基础校验闭环。（进行中）
+- [x] **Phase 4: Spec Compilation Trial + Validator Baseline** - 完成 spec 编译试跑、execution_ready gate 与基础校验闭环。（进行中） (completed 2026-03-20)
 - [ ] **Phase 5: Public/Private + Boundary Hardening** - 落地公私分层、边界约束与安全校验强化。
 - [ ] **Phase 6: Upgrade/Incremental Policy** - 固化人工变更保留与可持续升级策略收口。
 
@@ -110,7 +110,7 @@ Plans:
 | 1. Control Plane + Skeleton Init | 3/3 | Complete | 2026-03-20 |
 | 2. L0-L4 + Spec Contract | 3/4 | In Progress | - |
 | 3. Adapter + Execution Prototype | 3/3 | Complete   | 2026-03-20 |
-| 4. Spec Compilation Trial + Validator Baseline | 1/3 | In Progress | - |
+| 4. Spec Compilation Trial + Validator Baseline | 3/3 | Complete   | 2026-03-20 |
 | 5. Public/Private + Boundary Hardening | 0/4 | Not started | - |
 | 6. Upgrade/Incremental Policy | 0/2 | Not started | - |
 
