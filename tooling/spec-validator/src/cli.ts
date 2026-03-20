@@ -203,7 +203,11 @@ async function main(): Promise<void> {
       return;
     }
 
-    const result = computeRegenerationTargets(changedFiles);
+    const humanModified = getFlagValues("--human-modified");
+    const result = computeRegenerationTargets(
+      changedFiles,
+      humanModified.length > 0 ? humanModified : undefined,
+    );
     console.log(JSON.stringify(result, null, 2));
     return;
   }
