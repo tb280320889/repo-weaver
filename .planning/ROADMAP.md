@@ -105,8 +105,11 @@ Plans:
 **Requirements**: UPD-04  
 **Success Criteria** (what must be TRUE):
 1. 人工修改文件被标记为 `human-modified` 后，不会在自动再生成中被静默覆盖。
-2. 维护者能在升级/重编译时清楚区分“可自动覆盖”与“必须人工确认”的文件。
-**Plans**: TBD
+2. 维护者能在升级/重编译时清楚区分"可自动覆盖"与"必须人工确认"的文件。
+**Plans**: 1 plan
+
+Plans:
+- [ ] 06-01-PLAN.md — 扩展增量引擎 + CLI 支持 human-modified 过滤（UPD-04）
 
 ## Progress Table
 
@@ -117,7 +120,7 @@ Plans:
 | 3. Adapter + Execution Prototype | 3/3 | Complete   | 2026-03-20 |
 | 4. Spec Compilation Trial + Validator Baseline | 3/3 | Complete   | 2026-03-20 |
 | 5. Public/Private + Boundary Hardening | 1/3 | In Progress | - |
-| 6. Upgrade/Incremental Policy | 0/2 | Not started | - |
+| 6. Upgrade/Incremental Policy | 0/1 | Not started | - |
 
 ## Requirement Coverage
 
