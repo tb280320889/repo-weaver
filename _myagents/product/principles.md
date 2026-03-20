@@ -3,6 +3,7 @@ doc_type: principles
 doc_id: core-principles
 schema_version: 1
 layer: L1
+visibility: private
 status: approved
 canonical: true
 consumer_agents:

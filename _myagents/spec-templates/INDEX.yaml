@@ -5,6 +5,7 @@
 schema_version: 1
 kind: feature-index
 layer: L2
+visibility: public
 
 # --- 标识 (REQUIRED) ---
 feature_id: ""          # e.g. "F-001"

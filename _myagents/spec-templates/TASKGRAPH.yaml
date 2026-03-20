@@ -4,6 +4,7 @@
 schema_version: 1
 kind: task-graph
 layer: L3
+visibility: public
 feature_id: ""    # 对应 INDEX.yaml 的 feature_id
 status: draft
 

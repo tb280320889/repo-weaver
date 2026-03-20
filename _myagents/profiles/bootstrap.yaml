@@ -1,6 +1,7 @@
 schema_version: 1
 layer: L1
 kind: profile
+visibility: private
 profile_id: bootstrap
 
 description: >

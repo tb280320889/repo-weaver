@@ -2,6 +2,7 @@
 doc_type: feature_prd
 schema_version: 1
 layer: L3
+visibility: public
 status: draft
 canonical: true
 consumer_agents:

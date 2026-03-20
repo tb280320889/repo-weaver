@@ -1,6 +1,7 @@
 schema_version: 1
 layer: L0
 kind: layer-map
+visibility: private
 doc_id: core-layer-map
 status: approved
 canonical: true

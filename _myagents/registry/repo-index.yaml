@@ -1,5 +1,6 @@
 schema_version: 1
 layer: L0
+visibility: private
 repo_id: repo-weaver
 repo_kind: monorepo-blueprint
 default_profile: bootstrap
