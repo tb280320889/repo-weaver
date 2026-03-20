@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-  last_updated: "2026-03-20T12:45:27.000Z"
+last_updated: "2026-03-20T12:51:46.594Z"
 progress:
   total_phases: 6
   completed_phases: 4
   total_plans: 16
-  completed_plans: 15
+  completed_plans: 13
 ---
 
 # STATE: repo-weaver
