@@ -92,7 +92,12 @@ Plans:
 3. 每个 system/module 都有 owner，责任归属可追踪。
 4. agent 在运行时若越过 reads/writes/forbidden 规则会被校验脚本拦截。
 5. spec-compiler 与 implementer 的互斥写入区域生效，避免角色越权写错层。
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [ ] 05-01-PLAN.md — public/ 目录创建 + visibility 注入 + agents.yaml 边界审计（SPLIT-01, SPLIT-02, BOUND-01）
+- [ ] 05-02-PLAN.md — TDD 实现 public-safety/ownership/boundary 三个验证器（SPLIT-03, VAL-04, VAL-05, BOUND-02, BOUND-03）
+- [ ] 05-03-PLAN.md — CLI 集成 + validate-all 7 步管道 + CI 更新（SPLIT-03, VAL-04, VAL-05, BOUND-02, BOUND-03）
 
 ### Phase 6: Upgrade/Incremental Policy
 **Goal**: 模板升级和人工定制可以共存，避免后续升级覆盖人工决策。  
@@ -111,7 +116,7 @@ Plans:
 | 2. L0-L4 + Spec Contract | 3/4 | In Progress | - |
 | 3. Adapter + Execution Prototype | 3/3 | Complete   | 2026-03-20 |
 | 4. Spec Compilation Trial + Validator Baseline | 3/3 | Complete   | 2026-03-20 |
-| 5. Public/Private + Boundary Hardening | 0/4 | Not started | - |
+| 5. Public/Private + Boundary Hardening | 0/3 | Not started | - |
 | 6. Upgrade/Incremental Policy | 0/2 | Not started | - |
 
 ## Requirement Coverage
