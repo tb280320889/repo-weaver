@@ -1,0 +1,25 @@
+{
+  "name": "@repo-weaver/spec-validator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate:schema": "tsx src/cli.ts schema",
+    "validate:reference": "tsx src/cli.ts reference",
+    "validate:dependency": "tsx src/cli.ts dependency",
+    "validate:all": "tsx src/cli.ts all",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dagrejs/graphlib": "4.0.1",
+    "ajv": "8.18.0",
+    "fast-glob": "3.3.3",
+    "yaml": "2.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.5.2",
+    "tsx": "4.20.5",
+    "typescript": "5.9.2",
+    "vitest": "3.2.4"
+  }
+}
