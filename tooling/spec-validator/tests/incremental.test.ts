@@ -102,6 +102,67 @@ describe("ERR-INCREMENTAL-INVALID-INPUT 错误格式", () => {
   });
 });
 
+describe("human-modified filtering", () => {
+  it("基础过滤：PRD.md 变更 + ACCEPTANCE.md human-modified", () => {
+    const result = computeRegenerationTargets(["PRD.md"], ["ACCEPTANCE.md"]);
+    expect(result.regenerate).not.toContain("ACCEPTANCE.md");
+    expect(result.require_confirm).toEqual([
+      expect.objectContaining({ source: "PRD.md", target: "ACCEPTANCE.md" }),
+    ]);
+  });
+
+  it("混合场景：多源变更 + 部分 human-modified", () => {
+    const result = computeRegenerationTargets(
+      ["PRD.md", "STATES.yaml"],
+      ["ACCEPTANCE.md"],
+    );
+    expect(result.regenerate).toEqual(["TASKGRAPH.yaml"]);
+    expect(result.require_confirm).toEqual([
+      expect.objectContaining({ source: "PRD.md", target: "ACCEPTANCE.md" }),
+    ]);
+  });
+
+  it("全部 human-modified：regenerate 为空", () => {
+    const result = computeRegenerationTargets(
+      ["PRD.md", "STATES.yaml"],
+      ["ACCEPTANCE.md", "TASKGRAPH.yaml"],
+    );
+    expect(result.regenerate).toEqual([]);
+    expect(result.require_confirm).toHaveLength(2);
+  });
+
+  it("无 humanModified 参数（向后兼容）", () => {
+    const result = computeRegenerationTargets(["PRD.md"]);
+    expect(result.regenerate).toContain("ACCEPTANCE.md");
+    expect(result.require_confirm).toEqual([]);
+  });
+
+  it("空 humanModified 列表等同于不传参数", () => {
+    const withEmpty = computeRegenerationTargets(["PRD.md"], []);
+    const without = computeRegenerationTargets(["PRD.md"]);
+    expect(withEmpty).toEqual(without);
+  });
+
+  it("CLI 集成：--human-modified 区分 regenerate 与 require_confirm", () => {
+    const cli = resolve(__dirname, "../src/cli.ts");
+    const npx = process.platform === "win32" ? "npx" : "npx";
+    let stdout: string;
+    try {
+      stdout = execSync(
+        `${npx} tsx ${cli} incremental --changed PRD.md --human-modified ACCEPTANCE.md`,
+        { encoding: "utf8", cwd: resolve(__dirname, "..") },
+      );
+    } catch (err: any) {
+      stdout = err.stdout ?? "";
+    }
+    const parsed = JSON.parse(stdout);
+    expect(parsed.regenerate).not.toContain("ACCEPTANCE.md");
+    expect(parsed.require_confirm).toEqual([
+      expect.objectContaining({ target: "ACCEPTANCE.md" }),
+    ]);
+  });
+});
+
 describe("CLI: validate:incremental", () => {
   const cli = resolve(__dirname, "../src/cli.ts");
   const npx = process.platform === "win32" ? "npx" : "npx";
