@@ -17,16 +17,16 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### L0-L4 Layering
 
-- [ ] **LAYER-01**: layer-map.yaml 存在并定义 L0-L4 各层包含的文档类型
-- [ ] **LAYER-02**: 每个文档的 frontmatter 包含 layer 字段（L0/L1/L2/L3/L4）
+- [x] **LAYER-01**: layer-map.yaml 存在并定义 L0-L4 各层包含的文档类型
+- [x] **LAYER-02**: 每个文档的 frontmatter 包含 layer 字段（L0/L1/L2/L3/L4）
 - [ ] **LAYER-03**: layer-map.yaml 与 frontmatter layer 字段一致性可通过 validator 验证
 - [ ] **LAYER-04**: Agent 读取顺序符合 L0 → L1 → L2 → L3 → L4 的分层规则
-- [ ] **LAYER-05**: layer-map 只含层级摘要（不含每个文件的完整路径），减少 token 消耗
+- [x] **LAYER-05**: layer-map 只含层级摘要（不含每个文件的完整路径），减少 token 消耗
 
 ### Spec Compilation
 
-- [ ] **SPEC-01**: INDEX.yaml 作为 feature 规格的唯一入口（单一真相源）
-- [ ] **SPEC-02**: INDEX.yaml 包含 feature_id、title、status、owners、summary、canonical_docs、consumer_agents、constraints、non_goals、execution_ready、depends_on、produces
+- [x] **SPEC-01**: INDEX.yaml 作为 feature 规格的唯一入口（单一真相源）
+- [x] **SPEC-02**: INDEX.yaml 包含 feature_id、title、status、owners、summary、canonical_docs、consumer_agents、constraints、non_goals、execution_ready、depends_on、produces
 - [ ] **SPEC-03**: PRD.md 模板存在并包含背景、问题定义、用户目标、范围、非目标、约束、核心用户故事、验收摘要
 - [ ] **SPEC-04**: UX.md 模板存在并包含用户流程、屏幕边界、交互状态、空态/错误态
 - [ ] **SPEC-05**: STATES.yaml 模板存在并定义 machine-readable state model
@@ -130,23 +130,23 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CTRL-01 | Phase 1 | Pending |
-| CTRL-02 | Phase 1 | Pending |
-| CTRL-03 | Phase 1 | Pending |
-| CTRL-04 | Phase 1 | Pending |
-| CTRL-05 | Phase 1 | Pending |
-| LAYER-01 | Phase 2 | Pending |
-| LAYER-02 | Phase 2 | Pending |
-| LAYER-03 | Phase 2 | Pending |
-| LAYER-04 | Phase 2 | Pending |
-| LAYER-05 | Phase 2 | Pending |
-| SPEC-01 | Phase 2 | Pending |
-| SPEC-02 | Phase 2 | Pending |
-| SPEC-03 | Phase 2 | Pending |
-| SPEC-04 | Phase 2 | Pending |
-| SPEC-05 | Phase 2 | Pending |
-| SPEC-06 | Phase 2 | Pending |
-| SPEC-07 | Phase 2 | Pending |
+| CTRL-01 | Phase 1 | Complete |
+| CTRL-02 | Phase 1 | Complete |
+| CTRL-03 | Phase 1 | Complete |
+| CTRL-04 | Phase 1 | Complete |
+| CTRL-05 | Phase 1 | Complete |
+| LAYER-01 | Phase 2 | Planned |
+| LAYER-02 | Phase 2 | Planned |
+| LAYER-03 | Phase 2 | Planned |
+| LAYER-04 | Phase 2 | Planned |
+| LAYER-05 | Phase 2 | Planned |
+| SPEC-01 | Phase 2 | Planned |
+| SPEC-02 | Phase 2 | Planned |
+| SPEC-03 | Phase 2 | Planned |
+| SPEC-04 | Phase 2 | Planned |
+| SPEC-05 | Phase 2 | Planned |
+| SPEC-06 | Phase 2 | Planned |
+| SPEC-07 | Phase 2 | Planned |
 | SPEC-08 | Phase 4 | Pending |
 | SPEC-09 | Phase 4 | Pending |
 | SPEC-10 | Phase 4 | Pending |

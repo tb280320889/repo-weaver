@@ -1,8 +1,21 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+status: unknown
+last_updated: "2026-03-20T07:07:46.382Z"
+progress:
+  total_phases: 6
+  completed_phases: 0
+  total_plans: 7
+  completed_plans: 2
+---
+
 # STATE: repo-weaver
 
 **Last Updated:** 2026-03-20
-**Project Phase:** 1 / 6
-**Overall Status:** Context Gathered
+**Project Phase:** 2 / 6
+**Overall Status:** Phase 2 Planned
 
 ## Project Reference
 
@@ -10,14 +23,12 @@
 让 agent 以零歧义方式理解、编译和实现仓库结构。
 
 **Current Focus**  
-按路线图从 Phase 1 开始执行：先完成控制面入口与 skeleton 初始化，再推进分层规格与执行原型。
+Phase 2 执行中：已完成分层骨架（02-01）并固化 layer-map 与 L0/L1 layer 元数据，继续推进剩余规范模板与读取集成计划。
 
 ## Current Position
 
-- **Current milestone:** Phase 1 — Control Plane + Skeleton Init
-- **Current plan:** TBD（待 `/gsd-plan-phase 1` 生成可执行计划）
-- **Current status:** Not started
-- **Progress bar:** █░░░░░░░░░ 0%
+Phase: 02 (l0-l4-spec-contract) — EXECUTING
+Plan: 2 of 4
 
 ## Performance Metrics
 
@@ -36,10 +47,12 @@
 3. 规格入口单点化：`INDEX.yaml` 是 feature 规格唯一入口。
 4. Spec 编译必须遵循“agent 检测 → 人类确认 → 编译”。
 5. Public/Private 从 Day-1 即分离，避免后续开源断层。
+6. layer-map 仅保留文档类型摘要，不维护完整文件路径列表，优先控制 L0 token 成本。
+7. `_myagents/` 文档层级标注采用统一契约：YAML 顶层 `layer`，Markdown frontmatter `layer`。
 
 ### Active TODOs (Roadmap-level)
 
-1. 进入 Phase 1 计划拆解并生成可执行 plan。
+1. 执行 Phase 2 计划（4 plans, 2 waves）。
 2. 在 Phase 2-4 期间落实 spec compilation trial 与 validator baseline。
 3. 在 Phase 5-6 收口边界审计与增量升级策略。
 
@@ -53,9 +66,9 @@
 
 ### What Was Completed This Session
 
-- 基于 PROJECT/REQUIREMENTS/research/config/design 母稿完成路线图。
-- 输出并写入 `.planning/ROADMAP.md`。
-- 更新 `.planning/REQUIREMENTS.md` 的 Traceability 全量映射。
+- 完成 02-01：创建 `_myagents/layer-map.yaml` 并补齐现有 L0/L1 文档 layer 元数据
+- 生成 `02-01-SUMMARY.md`，记录任务提交、偏差修复与自检结果
+- REQUIREMENTS 勾选：LAYER-01、LAYER-02、LAYER-05
 
 ### What Was Completed This Session (Phase 1 Context)
 
@@ -63,10 +76,17 @@
 - 输出并写入 `.planning/phases/01-control-plane-skeleton-init/01-CONTEXT.md`
 - 关键决策：轻量入口、5 角色显式三列表、最小 bootstrap 集合、6 核心原则结构化模板
 
+### What Was Completed This Session (Phase 1 Execution)
+
+- Plan 01: AGENTS.md 重写为轻量入口 + repo-index.yaml 创建 → 验证通过
+- Plan 02: agents.yaml 五角色边界矩阵 + principles.md 六原则裁决文档 → 验证通过
+- Plan 03: bootstrap.yaml 最小清单 + ROADMAP.md 更新 → Full Suite PASS
+- STATE.md 更新为 "Phase 1 Complete"
+
 ### Next Command
 
-`/gsd-plan-phase 1`
+`/gsd-execute-phase 2`
 
 ### Resume Notes
 
-Phase 1 context 已捕获。下一步：生成可执行计划。
+Phase 1 工件全部就绪。Phase 2 计划已生成（4 PLAN.md, 2 waves, 12 需求全覆盖）。下一步执行 Phase 2。

@@ -6,7 +6,7 @@
 
 ## Phases
 
-- [ ] **Phase 1: Control Plane + Skeleton Init** - 建立 agent 入口、控制面真相源与仓库初始化骨架。
+- [x] **Phase 1: Control Plane + Skeleton Init** - 建立 agent 入口、控制面真相源与仓库初始化骨架。
 - [ ] **Phase 2: L0-L4 + Spec Contract** - 固化分层读取契约与 INDEX→规范文档模板链路。
 - [ ] **Phase 3: Adapter + Execution Prototype** - 打通 Rust API 与 TS Web 最小执行原型并注册到系统清单。
 - [ ] **Phase 4: Spec Compilation Trial + Validator Baseline** - 完成 spec 编译试跑、execution_ready gate 与基础校验闭环。
@@ -25,7 +25,12 @@
 3. 维护者能在 `agents.yaml` 直接判定每个 agent 的 reads/writes/forbidden 边界。
 4. 仓库在 bootstrap 场景下可直接使用基础文件清单启动，不需额外补齐关键治理文件。
 5. 团队（人+agent）在 `principles.md` 有统一决策基准，遇到冲突时可据此裁决。
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [x] 01-01-PLAN.md — 入口与索引：重写 AGENTS.md + 建立 repo-index 控制面索引
+- [x] 01-02-PLAN.md — 角色边界与原则：定义 agents.yaml 五角色矩阵 + principles 六原则
+- [x] 01-03-PLAN.md — bootstrap 收口：定义最小清单并更新阶段计划元信息
 
 ### Phase 2: L0-L4 + Spec Contract
 **Goal**: 规格被结构化表达并可按分层方式被稳定消费，避免全仓扫描与语义漂移。  
@@ -36,7 +41,13 @@
 2. 任一 feature 都可从 `INDEX.yaml` 单点进入并定位 PRD/UX/STATES/TASKGRAPH/ACCEPTANCE 等 canonical 文档。
 3. 人类审阅者可直接从模板文档结构判断规格完整性（背景、用户目标、状态机、任务图、验收口径）。
 4. layer-map 与文档 frontmatter 的层级关系一致且可被自动校验，不再依赖人工记忆。
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+- [x] 02-01-PLAN.md — layer-map.yaml 创建 + 现有文档 frontmatter layer 字段注入（LAYER-01, 02, 05）
+- [x] 02-02-PLAN.md — INDEX.yaml 模板：feature 规格单点入口完整字段定义（SPEC-01, 02）
+- [x] 02-03-PLAN.md — Spec 子文档模板：PRD/UX/STATES/TASKGRAPH/ACCEPTANCE 五件套（SPEC-03~07）
+- [x] 02-04-PLAN.md — 分层读取集成：AGENTS.md + repo-index.yaml 更新，一致性校验基础（LAYER-03, 04）
 
 ### Phase 3: Adapter + Execution Prototype
 **Goal**: 在统一控制面之下，Rust 与 TS 两条执行路径都能最小可运行，验证跨栈可行性。  
@@ -86,8 +97,8 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Control Plane + Skeleton Init | 0/3 | Not started | - |
-| 2. L0-L4 + Spec Contract | 0/4 | Not started | - |
+| 1. Control Plane + Skeleton Init | 3/3 | Complete | 2026-03-20 |
+| 2. L0-L4 + Spec Contract | 2/4 | In Progress | - |
 | 3. Adapter + Execution Prototype | 0/3 | Not started | - |
 | 4. Spec Compilation Trial + Validator Baseline | 0/5 | Not started | - |
 | 5. Public/Private + Boundary Hardening | 0/4 | Not started | - |
