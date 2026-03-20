@@ -27,11 +27,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **SPEC-01**: INDEX.yaml 作为 feature 规格的唯一入口（单一真相源）
 - [x] **SPEC-02**: INDEX.yaml 包含 feature_id、title、status、owners、summary、canonical_docs、consumer_agents、constraints、non_goals、execution_ready、depends_on、produces
-- [ ] **SPEC-03**: PRD.md 模板存在并包含背景、问题定义、用户目标、范围、非目标、约束、核心用户故事、验收摘要
-- [ ] **SPEC-04**: UX.md 模板存在并包含用户流程、屏幕边界、交互状态、空态/错误态
-- [ ] **SPEC-05**: STATES.yaml 模板存在并定义 machine-readable state model
-- [ ] **SPEC-06**: TASKGRAPH.yaml 模板存在并定义 tasks、depends_on、affects、done_when
-- [ ] **SPEC-07**: ACCEPTANCE.md 模板存在并用可验证语言定义验收标准
+- [x] **SPEC-03**: PRD.md 模板存在并包含背景、问题定义、用户目标、范围、非目标、约束、核心用户故事、验收摘要
+- [x] **SPEC-04**: UX.md 模板存在并包含用户流程、屏幕边界、交互状态、空态/错误态
+- [x] **SPEC-05**: STATES.yaml 模板存在并定义 machine-readable state model
+- [x] **SPEC-06**: TASKGRAPH.yaml 模板存在并定义 tasks、depends_on、affects、done_when
+- [x] **SPEC-07**: ACCEPTANCE.md 模板存在并用可验证语言定义验收标准
 - [ ] **SPEC-08**: Spec 编译触发机制：agent 检测到 INDEX.yaml 存在但 PRD.md 缺失 → 提示人类确认 → 进入编译
 - [ ] **SPEC-09**: execution_ready 字段控制是否允许进入实现（false = 禁止）
 - [ ] **SPEC-10**: Spec 依赖图可通过 validator 验证无环

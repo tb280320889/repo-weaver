@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-20T07:07:46.382Z"
+last_updated: "2026-03-20T07:35:07.943Z"
 progress:
   total_phases: 6
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 7
-  completed_plans: 2
+  completed_plans: 4
 ---
 
 # STATE: repo-weaver
@@ -23,12 +23,12 @@ progress:
 让 agent 以零歧义方式理解、编译和实现仓库结构。
 
 **Current Focus**  
-Phase 2 执行中：已完成分层骨架（02-01）并固化 layer-map 与 L0/L1 layer 元数据，继续推进剩余规范模板与读取集成计划。
+Phase 2 执行中：已完成 02-01~02-03（分层骨架 + INDEX 入口 + Spec 子模板五件套），下一步推进 02-04 分层读取集成与一致性校验。
 
 ## Current Position
 
 Phase: 02 (l0-l4-spec-contract) — EXECUTING
-Plan: 3 of 4
+Plan: 4 of 4
 
 ## Performance Metrics
 
@@ -51,6 +51,8 @@ Plan: 3 of 4
 7. `_myagents/` 文档层级标注采用统一契约：YAML 顶层 `layer`，Markdown frontmatter `layer`。
 8. INDEX 模板将 SPEC-02 必填字段与 `canonical_docs` 子键统一固化，作为后续 spec 子文档模板的入口契约。
 9. read_first 依赖缺失时优先按 Rule 3 补齐阻塞项，再继续当前任务实现。
+10. Spec 子文档模板统一落在 `_myagents/spec-templates/` 并强制 `layer: L3`，保证分层契约一致。
+11. ACCEPTANCE 模板默认内嵌“可验证语言”约束，验收标准禁止模糊描述。
 
 ### Active TODOs (Roadmap-level)
 
@@ -73,6 +75,8 @@ Plan: 3 of 4
 - REQUIREMENTS 勾选：LAYER-01、LAYER-02、LAYER-05
 - 完成 02-02：创建 `_myagents/spec-templates/INDEX.yaml`，满足 SPEC-01/SPEC-02 入口契约
 - 生成 `02-02-SUMMARY.md`，记录 Rule 3 阻塞修复（补建 layer-map 依赖）与自检结果
+- 完成 02-03：创建 PRD/UX/STATES/TASKGRAPH/ACCEPTANCE 五个模板文件，满足 SPEC-03~SPEC-07
+- 生成 `02-03-SUMMARY.md`，记录 5 个任务原子提交与自检通过结果
 
 ### What Was Completed This Session (Phase 1 Context)
 
@@ -89,8 +93,8 @@ Plan: 3 of 4
 
 ### Next Command
 
-`/gsd-execute-phase 2`（继续 02-03）
+`/gsd-execute-phase 2`（继续 02-04）
 
 ### Resume Notes
 
-Phase 2 已完成 02-01 与 02-02（2/4）。下一步执行 02-03（Spec 子文档模板），随后执行 02-04（分层读取集成与一致性校验）。
+Phase 2 已完成 02-01、02-02、02-03（3/4）。下一步执行 02-04（分层读取集成与一致性校验），收口 LAYER-03/LAYER-04。
