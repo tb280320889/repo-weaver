@@ -50,14 +50,14 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **RUST-01**: Cargo workspace 存在并配置正确
 - [x] **RUST-02**: 基础 API 结构（src/、tests/、README.md、OWNERS.yaml、INTERFACE.md）
-- [ ] **RUST-03**: 系统注册到 systems.yaml
+- [x] **RUST-03**: 系统注册到 systems.yaml
 - [x] **RUST-04**: build + test 可运行
 
 ### TS Web Prototype
 
 - [x] **TS-01**: package.json 存在并配置正确
 - [x] **TS-02**: 基础 Web 结构（src/、tests/、README.md、OWNERS.yaml、INTERFACE.md）
-- [ ] **TS-03**: 系统注册到 systems.yaml
+- [x] **TS-03**: 系统注册到 systems.yaml
 - [x] **TS-04**: build + test 可运行
 
 ### Public/Private Split
@@ -159,11 +159,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | VAL-07 | Phase 4 | Pending |
 | RUST-01 | Phase 3 | Complete |
 | RUST-02 | Phase 3 | Complete |
-| RUST-03 | Phase 3 | Pending |
+| RUST-03 | Phase 3 | Complete |
 | RUST-04 | Phase 3 | Complete |
 | TS-01 | Phase 3 | Complete |
 | TS-02 | Phase 3 | Complete |
-| TS-03 | Phase 3 | Pending |
+| TS-03 | Phase 3 | Complete |
 | TS-04 | Phase 3 | Complete |
 | SPLIT-01 | Phase 5 | Pending |
 | SPLIT-02 | Phase 5 | Pending |

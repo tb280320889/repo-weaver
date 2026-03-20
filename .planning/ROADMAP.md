@@ -8,7 +8,7 @@
 
 - [x] **Phase 1: Control Plane + Skeleton Init** - 建立 agent 入口、控制面真相源与仓库初始化骨架。
 - [ ] **Phase 2: L0-L4 + Spec Contract** - 固化分层读取契约与 INDEX→规范文档模板链路。
-- [ ] **Phase 3: Adapter + Execution Prototype** - 打通 Rust API 与 TS Web 最小执行原型并注册到系统清单。
+- [x] **Phase 3: Adapter + Execution Prototype** - 打通 Rust API 与 TS Web 最小执行原型并注册到系统清单。 (completed 2026-03-20)
 - [ ] **Phase 4: Spec Compilation Trial + Validator Baseline** - 完成 spec 编译试跑、execution_ready gate 与基础校验闭环。
 - [ ] **Phase 5: Public/Private + Boundary Hardening** - 落地公私分层、边界约束与安全校验强化。
 - [ ] **Phase 6: Upgrade/Incremental Policy** - 固化人工变更保留与可持续升级策略收口。
@@ -61,9 +61,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — Rust API 原型：创建 rust-api 最小结构并验证 Cargo build/test 独立运行
-- [ ] 03-02-PLAN.md — TS Web 原型：创建 ts-web 最小结构并验证 npm build/test 独立运行
-- [ ] 03-03-PLAN.md — 系统注册：在 systems.yaml 注册 rust-api 与 ts-web 并校验路径/命令一致性
+- [x] 03-01-PLAN.md — Rust API 原型：创建 rust-api 最小结构并验证 Cargo build/test 独立运行
+- [x] 03-02-PLAN.md — TS Web 原型：创建 ts-web 最小结构并验证 npm build/test 独立运行
+- [x] 03-03-PLAN.md — 系统注册：在 systems.yaml 注册 rust-api 与 ts-web 并校验路径/命令一致性
 
 ### Phase 4: Spec Compilation Trial + Validator Baseline
 **Goal**: 规格编译流程可被触发并受 gate 约束，基础 validator 能在生成后和 CI 拦截结构性错误。  
@@ -104,7 +104,7 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Control Plane + Skeleton Init | 3/3 | Complete | 2026-03-20 |
 | 2. L0-L4 + Spec Contract | 3/4 | In Progress | - |
-| 3. Adapter + Execution Prototype | 2/3 | In Progress|  |
+| 3. Adapter + Execution Prototype | 3/3 | Complete   | 2026-03-20 |
 | 4. Spec Compilation Trial + Validator Baseline | 0/5 | Not started | - |
 | 5. Public/Private + Boundary Hardening | 0/4 | Not started | - |
 | 6. Upgrade/Incremental Policy | 0/2 | Not started | - |

@@ -3,19 +3,19 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-20T09:19:09.916Z"
+last_updated: "2026-03-20T09:31:24.365Z"
 progress:
   total_phases: 6
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 10
-  completed_plans: 6
+  completed_plans: 7
 ---
 
 # STATE: repo-weaver
 
 **Last Updated:** 2026-03-20
 **Project Phase:** 3 / 6
-**Overall Status:** Phase 3 Executing
+**Overall Status:** Phase 3 Complete
 
 ## Project Reference
 
@@ -23,12 +23,12 @@ progress:
 让 agent 以零歧义方式理解、编译和实现仓库结构。
 
 **Current Focus**  
-Phase 3 执行中：已完成 03-01（Rust API 最小执行原型），下一步推进 03-02（TS Web 原型）与 03-03（systems.yaml 注册）。
+Phase 3 已完成（03-01/03-02/03-03），当前进入 Phase 4 准备阶段（spec compilation trial + validator baseline）。
 
 ## Current Position
 
-Phase: 03 (adapter-+-execution-prototype) — EXECUTING
-Plan: 2 of 3
+Phase: 04 (spec-compilation-trial-+-validator-baseline) — READY
+Plan: 1 of 5
 
 ## Performance Metrics
 
@@ -55,6 +55,10 @@ Plan: 2 of 3
 11. ACCEPTANCE 模板默认内嵌“可验证语言”约束，验收标准禁止模糊描述。
 12. Rust 原型阶段采用单 crate Cargo 配置（无 workspace/无 Web 框架）以最小化执行面复杂度。
 13. 从仓库根目录执行 Rust 子系统命令统一使用 `--manifest-path`，确保 native toolchain 边界清晰可审计。
+14. TS 原型阶段严格使用 npm/tsc/vitest 原生链路，不引入 React/Next 等框架依赖。
+15. TS 行为实现采用 TDD（RED→GREEN）拆分提交，确保测试先于实现落地。
+16. 根级 `systems.yaml` 作为跨栈执行入口，统一登记 rust-api/ts-web 的路径与元信息。
+17. systems 注册命令坚持 native toolchain first：Rust 用 Cargo `--manifest-path`，TS 用 npm `--prefix`。
 
 ### Active TODOs (Roadmap-level)
 
@@ -83,6 +87,10 @@ Plan: 2 of 3
 - 完成 03-01：实现 `health_check()` 与集成测试 `health_check_returns_ok`
 - 完成 03-01：验证 `cargo build/test --manifest-path systems/rust-api/Cargo.toml` 可在仓库根目录独立运行
 - 生成 `03-01-SUMMARY.md`，记录 4 个任务级提交（含 TDD RED/GREEN）与偏差修复（.gitignore）
+- 完成 03-02：创建 `systems/ts-web` 最小骨架（package.json、tsconfig、README、OWNERS、INTERFACE）
+- 完成 03-02：按 TDD 落地 `healthCheck` 测试与实现（RED/GREEN）
+- 完成 03-02：验证 `npm --prefix systems/ts-web run build` 与 `npm --prefix systems/ts-web test` 独立通过
+- 生成 `03-02-SUMMARY.md`，记录 4 个任务级提交（含 TDD RED/GREEN）与阻塞修复
 
 ### What Was Completed This Session (Phase 1 Context)
 
@@ -99,8 +107,8 @@ Plan: 2 of 3
 
 ### Next Command
 
-`/gsd-execute-phase 3`（继续 03-02）
+`/gsd-plan-phase 4` 或 `/gsd-execute-phase 4`
 
 ### Resume Notes
 
-Phase 3 已完成 03-01（1/3）。下一步执行 03-02（TS Web 原型），随后执行 03-03 完成 systems.yaml 注册与一致性校验。
+Phase 3 三个计划均已完成，`systems.yaml` 已注册 rust-api/ts-web 并通过 build/test 交叉验证。下一步进入 Phase 4，建立 spec 编译试跑与 validator 基线。
