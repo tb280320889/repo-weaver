@@ -1,10 +1,12 @@
 systems:
+  # Native toolchain first: use Cargo directly (no monorepo wrapper)
   rust-api:
     path: systems/rust-api
     language: rust
     build: cargo build --manifest-path systems/rust-api/Cargo.toml
     test: cargo test --manifest-path systems/rust-api/Cargo.toml
     owner: TBD
+  # Native toolchain first: use npm directly (no monorepo wrapper)
   ts-web:
     path: systems/ts-web
     language: typescript
