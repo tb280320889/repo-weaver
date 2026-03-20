@@ -1,0 +1,36 @@
+# TASKGRAPH.yaml — 任务图定义模板
+# 复制到 _myagents/specs/<feature-id>/TASKGRAPH.yaml 并填写
+
+schema_version: 1
+kind: task-graph
+layer: L3
+feature_id: ""    # 对应 INDEX.yaml 的 feature_id
+status: draft
+
+tasks:
+  # 示例：
+  # - id: T-001
+  #   title: define shared schema
+  #   kind: schema                  # schema | implementation | test | docs | infra
+  #   depends_on: []
+  #   affects:
+  #     - module:schema
+  #   done_when:
+  #     - shared schema compiles
+  #     - backward compatibility documented
+  # - id: T-002
+  #   title: implement api endpoint
+  #   kind: implementation
+  #   depends_on:
+  #     - T-001
+  #   affects:
+  #     - system:api
+  #   done_when:
+  #     - endpoint responds 200
+  #     - tests pass
+
+# 全局完成条件（可选）
+# done_when_global:
+#   - all tasks completed
+#   - acceptance criteria pass
+#   - no regressions detected
