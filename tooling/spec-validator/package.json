@@ -7,7 +7,11 @@
     "validate:schema": "tsx src/cli.ts schema",
     "validate:reference": "tsx src/cli.ts reference",
     "validate:dependency": "tsx src/cli.ts dependency",
+    "validate:trace": "tsx src/cli.ts trace",
     "validate:all": "tsx src/cli.ts all",
+    "validate:incremental": "tsx src/cli.ts incremental",
+    "gate": "tsx src/cli.ts gate",
+    "preflight": "tsx src/cli.ts preflight",
     "test": "vitest run"
   },
   "dependencies": {
