@@ -1,0 +1,46 @@
+schema_version: 1
+layer: L1
+kind: profile
+profile_id: bootstrap
+
+description: >
+  最小治理等级，适用于新建项目、0→1 验证阶段。
+  用最少的治理负担换取足够的规范清晰度。
+
+required_files:
+  - path: AGENTS.md
+    purpose: 控制面轻量入口与读取顺序
+  - path: _myagents/registry/repo-index.yaml
+    purpose: 仓库全局控制索引
+  - path: _myagents/registry/agents.yaml
+    purpose: 角色边界真相源
+  - path: _myagents/product/principles.md
+    purpose: 裁决原则文档
+  - path: _myagents/profiles/bootstrap.yaml
+    purpose: 本 profile 自身（自引用完整性）
+
+missing_file_policy: >
+  缺失 required_files 中任一文件时，agent 必须报错并提示缺失路径。
+  不得静默跳过或自行推断替代文件。
+
+auto_create_missing: true
+
+optional:
+  - path: CHANGELOG.md
+    purpose: 变更记录
+  - path: LICENSE
+    purpose: 开源许可
+  - path: _myagents/quality/TRACEABILITY_RULES.md
+    purpose: 追踪关系规则
+  - path: _myagents/architecture/SYSTEM.md
+    purpose: 系统架构说明
+
+deferred_to_oss_ship:
+  - CONTRIBUTING.md
+  - SECURITY.md
+  - CODEOWNERS
+  - issue templates
+  - PR template
+  - release workflow
+  - docs site build
+  - attestation / provenance
