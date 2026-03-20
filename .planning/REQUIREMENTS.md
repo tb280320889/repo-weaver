@@ -83,7 +83,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **UPD-01**: 定义哪些 spec 变更触发哪些重新生成的规则
 - [x] **UPD-02**: PRD 变更 → 重新生成 ACCEPTANCE
 - [x] **UPD-03**: STATES 变更 → 重新生成 TASKGRAPH
-- [ ] **UPD-04**: 人工修改的文件标记为 human-modified，不自动覆盖
+- [x] **UPD-04**: 人工修改的文件标记为 human-modified，不自动覆盖
 
 ## v2 Requirements
 
@@ -177,7 +177,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UPD-01 | Phase 4 | Complete |
 | UPD-02 | Phase 4 | Complete |
 | UPD-03 | Phase 4 | Complete |
-| UPD-04 | Phase 6 | Pending |
+| UPD-04 | Phase 6 | Complete |
 
 **Coverage:**
 - v1 requirements: 36 total
