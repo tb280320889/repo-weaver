@@ -24,12 +24,14 @@ repo-weaver 是一个**框架无关的 AI-First Monorepo Blueprint 标准**—�
 - [x] 基础 validators 实现（schema、reference、traceability、dependency） — Validated in Phase 04
 - [x] Public/Private split 完整实现 — Validated in Phase 05
 - [x] 运行时读写边界校验（agents.yaml 规则 + 校验脚本） — Validated in Phase 05
+- [x] `_myagents/` 控制面全目录设计落地 — Validated in Phase 01-02
+- [x] `bootstrap` profile 落地 — Validated in Phase 01
+- [x] Spec Compilation 流程实现（检测 → 人类确认 → 编译） — Validated in Phase 04
+- [x] 增量更新规则 + human-modified 保护 — Validated in Phase 06
 
 ### Active
 
-- [ ] `_myagents/` 控制面全目录设计落地
-- [ ] `bootstrap` profile 落地
-- [ ] Spec Compilation 流程实现（检测 → 人类确认 → 编译）
+(None — v1 milestone complete)
 
 ### Out of Scope
 
@@ -65,11 +67,11 @@ repo-weaver 是一个**框架无关的 AI-First Monorepo Blueprint 标准**—�
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| 混合 B+C 实现路径 | 用原型验证分层机制，边做边固化 spec | — Pending |
+| 混合 B+C 实现路径 | 用原型验证分层机制，边做边固化 spec | ✓ Phase 01-06 |
 | frontmatter + layer-map 混合分层 | 解决 token 消耗 + 维护负担双重问题 | ✓ Phase 02 |
 | INDEX.yaml 单一真相源 | 符合 canonical first 设计原则 | ✓ Phase 02 |
-| 完整 public/private split | 在 agent 时代不存在过度设计，只有灰区 | — Pending |
+| 完整 public/private split | 在 agent 时代不存在过度设计，只有灰区 | ✓ Phase 05 |
 | Rust + TS Web 原型 | 从一开始验证跨语言适配 | ✓ Phase 03 |
 
 ---
-*Last updated: 2026-03-20 after Phase 05 completion*
+*Last updated: 2026-03-20 — v1 milestone complete (Phase 01-06)*
