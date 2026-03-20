@@ -1,0 +1,98 @@
+schema_version: 1
+layer: L0
+kind: agent-registry
+
+agents:
+  - id: spec-compiler
+    purpose: 从模板级规格编译成项目级专属规格，产出 specs/ 下的 INDEX、PRD、UX、STATES、API、ACCEPTANCE、TESTPLAN、TASKGRAPH、TRACE。
+    reads:
+      - /AGENTS.md
+      - /_myagents/registry/repo-index.yaml
+      - /_myagents/registry/agents.yaml
+      - /_myagents/specs/**/INDEX.yaml
+      - /_myagents/prompts/compilation/
+      - /_myagents/product/principles.md
+    writes:
+      - /_myagents/specs/**
+    forbidden:
+      - /systems/**
+      - /modules/**
+      - /_myagents/registry/agents.yaml
+
+  - id: planner
+    purpose: 基于已批准的规格拆解任务图，生成 TASKGRAPH.yaml，定义依赖关系与执行顺序。
+    reads:
+      - /AGENTS.md
+      - /_myagents/registry/repo-index.yaml
+      - /_myagents/registry/agents.yaml
+      - /_myagents/specs/**/INDEX.yaml
+      - /_myagents/specs/**/PRD.md
+      - /_myagents/specs/**/ACCEPTANCE.md
+      - /_myagents/architecture/
+      - /_myagents/quality/TRACEABILITY_RULES.md
+      - /_myagents/product/principles.md
+    writes:
+      - /_myagents/specs/**/TASKGRAPH.yaml
+    forbidden:
+      - /systems/**
+      - /modules/**
+      - /_myagents/registry/agents.yaml
+
+  - id: implementer
+    purpose: 按 TASKGRAPH.yaml 执行实现，在 systems/ 和 modules/ 中写入代码与配置。
+    reads:
+      - /AGENTS.md
+      - /_myagents/registry/repo-index.yaml
+      - /_myagents/registry/agents.yaml
+      - /_myagents/specs/**/TASKGRAPH.yaml
+      - /_myagents/specs/**/API.yaml
+      - /_myagents/specs/**/ACCEPTANCE.md
+      - /_myagents/product/principles.md
+    writes:
+      - /systems/**
+      - /modules/**
+      - /tooling/
+      - /scripts/
+    forbidden:
+      - /_myagents/specs/*
+      - /_myagents/registry/agents.yaml
+      - /_myagents/product/principles.md
+
+  - id: qa-planner
+    purpose: 基于 ACCEPTANCE.md 和 SPEC 定义测试策略、测试用例与验收检查点。
+    reads:
+      - /AGENTS.md
+      - /_myagents/registry/repo-index.yaml
+      - /_myagents/registry/agents.yaml
+      - /_myagents/specs/**/ACCEPTANCE.md
+      - /_myagents/specs/**/TESTPLAN.md
+      - /_myagents/quality/TEST_STRATEGY.md
+      - /_myagents/product/principles.md
+    writes:
+      - /_myagents/specs/**/TESTPLAN.md
+      - /_myagents/quality/TEST_STRATEGY.md
+    forbidden:
+      - /_myagents/specs/**/PRD.md
+      - /_myagents/specs/**/UX.md
+      - /_myagents/registry/agents.yaml
+
+  - id: doc-writer
+    purpose: 根据已实现的功能更新文档、CHANGELOG、README 投影，确保文档与实现同步。
+    reads:
+      - /AGENTS.md
+      - /_myagents/registry/repo-index.yaml
+      - /_myagents/registry/agents.yaml
+      - /_myagents/specs/**/INDEX.yaml
+      - /_myagents/specs/**/PRD.md
+      - /_myagents/public/
+      - /_myagents/product/principles.md
+    writes:
+      - /_myagents/public/
+      - /_myagents/product/roadmap-public.md
+      - /CHANGELOG.md
+      - /systems/**/README.md
+      - /modules/**/README.md
+    forbidden:
+      - /_myagents/specs/**/TASKGRAPH.yaml
+      - /_myagents/registry/agents.yaml
+      - /_myagents/specs/**/API.yaml

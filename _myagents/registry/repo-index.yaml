@@ -1,0 +1,29 @@
+schema_version: 1
+layer: L0
+repo_id: repo-weaver
+repo_kind: monorepo-blueprint
+default_profile: bootstrap
+
+canonical_roots:
+  agents_entry: /AGENTS.md
+  control_plane: /_myagents
+  systems_root: /systems
+  modules_root: /modules
+  tooling_root: /tooling
+
+read_order:
+  - /_myagents/registry/repo-index.yaml       # L0
+  - /_myagents/registry/agents.yaml            # L1
+  - /_myagents/profiles/bootstrap.yaml         # L2
+  - /_myagents/product/principles.md           # L3
+  # L4: 仅在有 feature 任务时读对应 specs/<id>/INDEX.yaml
+
+public_surface:
+  docs_source: /_myagents/public
+  site_engine: unresolved
+  private_overlay_supported: true
+
+entrypoints:
+  agents: /AGENTS.md
+  principles: /_myagents/product/principles.md
+  bootstrap: /_myagents/profiles/bootstrap.yaml
