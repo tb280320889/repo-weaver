@@ -1,0 +1,13 @@
+systems:
+  rust-api:
+    path: systems/rust-api
+    language: rust
+    build: cargo build --manifest-path systems/rust-api/Cargo.toml
+    test: cargo test --manifest-path systems/rust-api/Cargo.toml
+    owner: TBD
+  ts-web:
+    path: systems/ts-web
+    language: typescript
+    build: npm --prefix systems/ts-web run build
+    test: npm --prefix systems/ts-web test
+    owner: TBD
