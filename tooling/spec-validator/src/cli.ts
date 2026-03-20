@@ -8,6 +8,9 @@ import { validateSchema } from "./validators/schema.js";
 import { validateReference } from "./validators/reference.js";
 import { validateDependency } from "./validators/dependency.js";
 import { validateTraceability } from "./validators/traceability.js";
+import { validatePublicSafety } from "./validators/public-safety.js";
+import { validateOwnership } from "./validators/ownership.js";
+import { validateBoundary } from "./validators/boundary.js";
 import { runPreflight } from "./gates/preflight.js";
 import { assertExecutionReady } from "./gates/execution-ready.js";
 import {
@@ -20,6 +23,9 @@ type Mode =
   | "reference"
   | "dependency"
   | "trace"
+  | "public-safety"
+  | "ownership"
+  | "boundary"
   | "all"
   | "incremental"
   | "preflight"
@@ -32,6 +38,9 @@ function parseMode(arg: string | undefined): Mode {
     arg === "reference" ||
     arg === "dependency" ||
     arg === "trace" ||
+    arg === "public-safety" ||
+    arg === "ownership" ||
+    arg === "boundary" ||
     arg === "all" ||
     arg === "incremental" ||
     arg === "preflight" ||
@@ -130,6 +139,39 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (mode === "public-safety") {
+    const errors = await validatePublicSafety(context);
+    if (errors.length > 0) {
+      for (const error of errors) {
+        console.error(renderValidationError(error));
+      }
+      process.exitCode = 1;
+    }
+    return;
+  }
+
+  if (mode === "ownership") {
+    const errors = await validateOwnership(context);
+    if (errors.length > 0) {
+      for (const error of errors) {
+        console.error(renderValidationError(error));
+      }
+      process.exitCode = 1;
+    }
+    return;
+  }
+
+  if (mode === "boundary") {
+    const errors = await validateBoundary(context);
+    if (errors.length > 0) {
+      for (const error of errors) {
+        console.error(renderValidationError(error));
+      }
+      process.exitCode = 1;
+    }
+    return;
+  }
+
   // --- Incremental ---
   if (mode === "incremental") {
     const changedFiles = getFlagValues("--changed");
@@ -175,12 +217,15 @@ async function main(): Promise<void> {
   } else if (mode === "dependency") {
     errors = await validateDependency(context);
   } else {
-    // all — schema → reference → dependency → traceability
+    // all — schema → reference → dependency → traceability → public-safety → ownership → boundary
     const result = await runAllValidators(context, {
       validateSchema,
       validateReference,
       validateDependency,
       validateTraceability,
+      validatePublicSafety,
+      validateOwnership,
+      validateBoundary,
     });
     errors = result.errors;
   }
