@@ -20,7 +20,22 @@ export async function loadYamlFile<T = unknown>(
   hint: string,
   requirementIds: string[],
 ): Promise<YamlLoadResult<T>> {
-  const source = await readFile(filePath, "utf8");
+  let source: string;
+  try {
+    source = await readFile(filePath, "utf8");
+  } catch (error) {
+    return {
+      ok: false,
+      error: {
+        code: `${codeOnParseError}-IO`,
+        severity: "error",
+        message: error instanceof Error ? error.message : "failed to read yaml file",
+        file: filePath,
+        hint,
+        requirement_ids: requirementIds,
+      },
+    };
+  }
   const doc = parseDocument(source, {
     prettyErrors: true,
     strict: true,

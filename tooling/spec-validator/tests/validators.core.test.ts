@@ -393,7 +393,7 @@ describe("reference|dependency|cycle", () => {
       const errors = await validateDependency({ rootDir });
       const cycleErr = errors.find((item) => item.code === "ERR-SPEC-DEPENDENCY-CYCLE");
       expect(cycleErr).toBeDefined();
-      expect(cycleErr?.message).toContain("A -> B -> A");
+      expect(cycleErr?.message).toMatch(/(A -> B -> A|B -> A -> B)/);
       expect(cycleErr?.requirement_ids).toContain("VAL-06");
     } finally {
       await rm(rootDir, { recursive: true, force: true });

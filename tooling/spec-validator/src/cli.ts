@@ -16,7 +16,7 @@ function parseMode(arg: string | undefined): Mode {
 
 async function main(): Promise<void> {
   const mode = parseMode(process.argv[2]);
-  const context = { rootDir: process.cwd() };
+  const context = { rootDir: process.env.INIT_CWD ?? process.cwd() };
 
   let errors = [] as Awaited<ReturnType<typeof validateSchema>>;
   if (mode === "schema") {

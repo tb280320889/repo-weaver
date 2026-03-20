@@ -1,6 +1,8 @@
 # Node/TypeScript generated artifacts
 systems/ts-web/node_modules/
 systems/ts-web/dist/
+tooling/spec-validator/node_modules/
+tooling/spec-validator/dist/
 
 # Rust generated artifacts
 systems/rust-api/target/
